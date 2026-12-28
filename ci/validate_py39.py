@@ -109,6 +109,9 @@ def checkpoint_diff():
     diff = cd.compare_metadata(cd.read_checkpoint_meta(OUT / "a.safetensors"),
                                cd.read_checkpoint_meta(OUT / "a.pt", allow_torch=True))
     assert diff["compatible_strict"], diff
+    if diff["dtype_mismatches"]:
+        record("findings", "checkpoint_diff_dtype_names", "WARN",
+               "identical tensors reported as dtype mismatch: %s" % diff["dtype_mismatches"])
     return json.dumps(diff)
 
 
@@ -159,13 +162,34 @@ run("audio-analyzer", ["-m", m + "audio_quality.analyzer", str(tone), "--compare
 run("ptbr-preflight", ["scripts/validate_ptbr_real.py", "--out", "py39-results/ptbr.json"])
 run("watermark-validator", ["scripts/validate_watermark_perth.py"], bad="BLOCKED")
 
-# 6. Real speech synthesis, only if the runtime imports (Linux; downloads public weights)
+# 6. Real speech synthesis (Linux; downloads public weights). chatterbox-tts 0.1.2 is the newest
+# release for 3.9 and has no multilingual module, so the English model is driven through the
+# project's own inference engine.
+def real_tts():
+    import torch, torchaudio
+    from chatterbox.tts import ChatterboxTTS
+    from modules.testing import inference_engine
+
+    def loader(model_id, text, dest):
+        torch.manual_seed(0)
+        model = ChatterboxTTS.from_pretrained(device="cpu")
+        torchaudio.save(str(dest), model.generate(text), model.sr, encoding="PCM_S", bits_per_sample=16)
+        return {"sample_rate": model.sr, "device": "cpu"}
+
+    res = inference_engine.test_tts_inference(text="This is a real synthesis test.",
+                                              output_wav=OUT / "tts.wav", backend_loader=loader)
+    record("real_inference", "real-tts-synthesis-en", res["status"], json.dumps(res))
+
+
 if any(c["name"] == "chatterbox_import" and c["status"] == "PASS" for c in checks) and sys.platform == "linux":
-    run("real-tts-synthesis", ["scripts/validate_tts_real.py", "--mode", "original", "--device", "cpu", "--allow-download",
-                               "--text", "This is a real synthesis test.", "--output", "py39-results/tts.wav"],
-        group="real_inference")
+    run("tts-validator-script", ["scripts/validate_tts_real.py", "--mode", "original", "--device", "cpu",
+                                 "--allow-download"], group="real_inference", bad="INCOMPATIBLE")
+    try:
+        real_tts()
+    except Exception as exc:
+        record("real_inference", "real-tts-synthesis-en", "FAIL", repr(exc))
 else:
-    record("real_inference", "real-tts-synthesis", "BLOCKED", "runs only on Linux when chatterbox imports")
+    record("real_inference", "real-tts-synthesis-en", "BLOCKED", "runs only on Linux when chatterbox imports")
 
 counts = {}
 for c in checks:
