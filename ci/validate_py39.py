@@ -57,7 +57,7 @@ for spec in ("torch==2.6.0", "torchaudio==2.6.0", "transformers==4.46.3", "diffu
     run(spec, pip + [spec], group="install", bad="INCOMPATIBLE")
 # Where torch 2.6.0 has no wheel (Intel macOS), test native code with the newest torch that does.
 if any(c["name"] == "torch==2.6.0" and c["status"] == "INCOMPATIBLE" for c in checks):
-    run("torch-fallback-2.2.2", pip + ["torch==2.2.2", "torchaudio==2.2.2", "numpy<2"], group="install")
+    run("torch-fallback-2.2.2", pip + ["torch==2.2.2", "torchaudio==2.2.2", "numpy<2", "librosa==0.11.0"], group="install")
 
 run("pip-check", ["-m", "pip", "check"], group="dependencies", bad="WARN")
 run("pip-freeze", ["-m", "pip", "freeze"], group="dependencies", bad="WARN")
