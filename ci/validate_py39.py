@@ -173,8 +173,8 @@ run("audio-analyzer", ["-m", m + "audio_quality.analyzer", str(tone), "--compare
 run("ptbr-preflight", ["scripts/validate_ptbr_real.py", "--out", "py39-results/ptbr.json"])
 run("watermark-validator", ["scripts/validate_watermark_perth.py"], bad="BLOCKED")
 
-# 6. Real speech synthesis (Linux; downloads public weights). chatterbox-tts 0.1.2 is the newest
-# release for 3.9 and has no multilingual module, so the English model is driven through the
+# 6. Real speech synthesis (Linux; downloads public weights). chatterbox-tts 0.1.2 (the project
+# baseline) has no multilingual module, so the English model is driven through the
 # project's own inference engine.
 def real_tts():
     import torch, torchaudio
