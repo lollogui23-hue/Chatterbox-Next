@@ -1,0 +1,35 @@
+---
+name: Python 3.9 real validation
+
+on:
+  push:
+    branches: [validation/python39]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Py3.9 validation (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-15-intel, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.9'
+      - name: Install, import, test and exercise
+        run: python ci/validate_py39.py
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: py39-${{ matrix.os }}
+          path: |
+            py39-results/*.json
+            py39-results/*.log
+            py39-results/*.wav
