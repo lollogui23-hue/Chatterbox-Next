@@ -123,6 +123,13 @@ def watermark():
     import numpy as np, perth
     rng = np.random.default_rng(0)
     audio = (0.1 * rng.standard_normal(5 * 24000)).astype("float32")
+    if perth.PerthImplicitWatermarker is None:
+        # perth swallows the ImportError; import the submodule to surface the real cause.
+        import traceback
+        try:
+            importlib.import_module("perth.perth_net.perth_net_implicit.perth_watermarker")
+        except Exception:
+            raise AssertionError("PerthImplicitWatermarker is None: " + traceback.format_exc()[-1200:])
     wm = perth.PerthImplicitWatermarker()
     marked = wm.apply_watermark(audio, sample_rate=24000)
     found = float(np.mean(wm.get_watermark(marked, sample_rate=24000)))
