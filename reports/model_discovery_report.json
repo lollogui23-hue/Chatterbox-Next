@@ -1,0 +1,619 @@
+{
+  "catalog_version": "3.2.0",
+  "snapshot_date": "2026-12-27",
+  "upstream_notice": "resemble-ai/chatterbox was marked as retired research (no active upstream support/updates) in August 2026 and remains public as an archive under the MIT license.",
+  "filters": {
+    "language": null,
+    "origin": null,
+    "task": null,
+    "category": null
+  },
+  "total_catalog_entries": 12,
+  "matched_count": 12,
+  "official_count": 9,
+  "community_count": 2,
+  "experimental_count": 2,
+  "archived_or_deprecated_count": 9,
+  "models": [
+    {
+      "id": "chatterbox-original-0.1.2",
+      "name": "Chatterbox Original (0.1.2 baseline)",
+      "origin": "official",
+      "status": "archived_research",
+      "repository": "ResembleAI/chatterbox",
+      "source_url": "https://huggingface.co/ResembleAI/chatterbox",
+      "architecture": "T3 (0.5B Llama) + S3Gen + VoiceEncoder + EnTokenizer",
+      "params": "~500M",
+      "tasks": [
+        "tts"
+      ],
+      "languages": [
+        "en"
+      ],
+      "dialect_specific": false,
+      "supports_paralinguistic_tags": false,
+      "supports_exaggeration": true,
+      "supports_cfg_weight": true,
+      "supports_language_tag": false,
+      "watermark": "PerTh",
+      "license": "MIT",
+      "min_hardware": "CUDA GPU recommended (CPU possible, slow)",
+      "compatibility_status": "verified_historical_baseline",
+      "dependencies_notes": "torch==2.6.0, torchaudio==2.6.0, transformers==4.46.3, diffusers==0.29.0 (historical 0.1.2 pins)",
+      "developer": "ResembleAI",
+      "version": "0.1.2",
+      "last_updated": "2025-06-12",
+      "dependencies": [
+        "torch==2.6.0",
+        "torchaudio==2.6.0",
+        "transformers==4.46.3",
+        "diffusers==0.29.0"
+      ],
+      "confidence_level": "high",
+      "maintenance_status": "archived_research",
+      "category": "deprecated",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://huggingface.co/ResembleAI/chatterbox",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        },
+        {
+          "source": "github_and_pypi_web_search",
+          "url": "https://pypi.org/project/chatterbox-tts/",
+          "verified_at": "2026-12-27",
+          "method": "live_web_search"
+        }
+      ],
+      "verified_upstream_refs": {
+        "github_release_tag": "v0.1.2",
+        "github_commit": "eb90621",
+        "github_latest_master_commit": "ab55923",
+        "pypi_latest_version": "0.1.7",
+        "pypi_latest_date": "2026-03-26",
+        "pypi_note": "PyPI 0.1.7 includes Chatterbox, Turbo, Multilingual; nano=True and t3_model='v3' require GitHub source."
+      }
+    },
+    {
+      "id": "chatterbox-vc-0.1.2",
+      "name": "Chatterbox Voice Conversion (S3Gen)",
+      "origin": "official",
+      "status": "archived_research",
+      "repository": "ResembleAI/chatterbox",
+      "source_url": "https://github.com/resemble-ai/chatterbox",
+      "architecture": "S3Gen + target voice reference",
+      "params": "shared S3Gen",
+      "tasks": [
+        "vc"
+      ],
+      "languages": [
+        "language_agnostic_audio"
+      ],
+      "dialect_specific": false,
+      "supports_paralinguistic_tags": false,
+      "supports_exaggeration": false,
+      "supports_cfg_weight": false,
+      "supports_language_tag": false,
+      "watermark": "PerTh",
+      "license": "MIT",
+      "min_hardware": "CUDA GPU recommended",
+      "compatibility_status": "verified_historical_baseline",
+      "dependencies_notes": "Separate entry point (ChatterboxVC); keep decoupled from TTS.",
+      "developer": "ResembleAI",
+      "version": "0.1.2",
+      "last_updated": "2025-06-12",
+      "dependencies": [
+        "torch==2.6.0",
+        "torchaudio==2.6.0",
+        "safetensors"
+      ],
+      "confidence_level": "high",
+      "maintenance_status": "archived_research",
+      "category": "deprecated",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://github.com/resemble-ai/chatterbox",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        }
+      ]
+    },
+    {
+      "id": "chatterbox-multilingual-v3",
+      "name": "Chatterbox Multilingual V3",
+      "origin": "official",
+      "status": "archived_research",
+      "repository": "ResembleAI/chatterbox",
+      "source_url": "https://huggingface.co/ResembleAI/chatterbox",
+      "architecture": "T3 (0.5B Llama, multilingual tokenizer) + S3Gen + PerTh",
+      "params": "~500M",
+      "tasks": [
+        "tts"
+      ],
+      "languages": [
+        "ar",
+        "zh",
+        "cs",
+        "nl",
+        "en",
+        "fi",
+        "fr",
+        "de",
+        "he",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "no",
+        "pl",
+        "pt",
+        "ru",
+        "es",
+        "sv",
+        "tr",
+        "vi"
+      ],
+      "dialect_packs_note": "25 total incl. 4 dialects & 6 tuned Single-Language Pack models (pt-BR, pt-PT, es-MX, es-ES, zh, hi).",
+      "dialect_specific": false,
+      "supports_paralinguistic_tags": false,
+      "supports_exaggeration": true,
+      "supports_cfg_weight": true,
+      "supports_language_tag": true,
+      "watermark": "PerTh",
+      "license": "MIT",
+      "min_hardware": "CUDA GPU recommended; CPU slow",
+      "compatibility_status": "requires_local_checkpoint_verification",
+      "vendor_reported_notes": "Resemble June 2026 blog reports reduced hallucinations, better speaker similarity; base pt CER 3.85%, base es CER 2.89% (vendor-reported, not reproduced here).",
+      "developer": "ResembleAI",
+      "version": "v3 (2026-06)",
+      "last_updated": "2026-06-10",
+      "dependencies": [
+        "chatterbox-tts>=0.1.7",
+        "torch",
+        "torchaudio",
+        "transformers"
+      ],
+      "confidence_level": "medium",
+      "maintenance_status": "archived_research",
+      "category": "official",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://huggingface.co/ResembleAI/chatterbox",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        }
+      ]
+    },
+    {
+      "id": "chatterbox-multilingual-pt-br",
+      "name": "Chatterbox Multilingual — Brazilian Portuguese (Single Language Pack)",
+      "origin": "official",
+      "status": "archived_research",
+      "repository": "ResembleAI/Chatterbox-Multilingual-pt-br",
+      "source_url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-pt-br",
+      "architecture": "Chatterbox Multilingual V3 single-language finetune (T3 vocab 2454, S3 vocab 8194, s3gen_v3.pt + shared base assets)",
+      "params": "~500M",
+      "tasks": [
+        "tts"
+      ],
+      "languages": [
+        "pt-BR"
+      ],
+      "dialect_specific": true,
+      "supports_paralinguistic_tags": false,
+      "supports_exaggeration": true,
+      "supports_cfg_weight": true,
+      "supports_language_tag": false,
+      "watermark": "PerTh",
+      "license": "verify_model_card",
+      "min_hardware": "CUDA GPU recommended; CPU slow",
+      "compatibility_status": "requires_local_checkpoint_verification",
+      "vendor_reported_notes": "Default candidate for pt-BR. Combines repo-specific assets with companion base assets from ResembleAI/chatterbox. Vendor reported dialect pack CER 3.01-3.77% for Portuguese.",
+      "developer": "ResembleAI",
+      "version": "v3-single-lang",
+      "last_updated": "2026-06-10",
+      "dependencies": [
+        "chatterbox-tts",
+        "safetensors",
+        "base-assets:ResembleAI/chatterbox"
+      ],
+      "confidence_level": "high",
+      "maintenance_status": "archived_research",
+      "category": "official",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-pt-br",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        },
+        {
+          "source": "huggingface_model_card_web_search",
+          "url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-pt-br",
+          "verified_at": "2026-12-27",
+          "method": "live_web_search"
+        }
+      ],
+      "verified_checkpoint_metadata": {
+        "source_step": 137400,
+        "source_checkpoint": "t3_137400.pth.tar",
+        "tensor_count": 292,
+        "dtype": "float32",
+        "text_embedding_shape": [
+          2454,
+          1024
+        ],
+        "speech_embedding_shape": [
+          8194,
+          1024
+        ],
+        "size_bytes": 2143990296,
+        "sha256": "074aaf65255eb9cb960288f7cc72e09d3b5008f6e0b14868c0d4e5b0bd7cbb6c",
+        "files": [
+          "t3_pt_br.safetensors",
+          "s3gen_v3.pt / s3gen_v3.safetensors",
+          "grapheme_mtl_merged_expanded_v1.json"
+        ],
+        "chatterbox_language_id": "pt",
+        "hosted_demo_space": "https://huggingface.co/spaces/ResembleAI/Chatterbox-Multilingual-TTS-pt-br"
+      }
+    },
+    {
+      "id": "chatterbox-multilingual-pt-pt",
+      "name": "Chatterbox Multilingual — Portugal Portuguese (Single Language Pack)",
+      "origin": "official",
+      "status": "archived_research",
+      "repository": "ResembleAI/Chatterbox-Multilingual-pt-pt",
+      "source_url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-pt-pt",
+      "architecture": "Chatterbox Multilingual V3 single-language finetune",
+      "params": "~500M",
+      "tasks": [
+        "tts"
+      ],
+      "languages": [
+        "pt-PT"
+      ],
+      "dialect_specific": true,
+      "supports_paralinguistic_tags": false,
+      "supports_exaggeration": true,
+      "supports_cfg_weight": true,
+      "supports_language_tag": false,
+      "watermark": "PerTh",
+      "license": "verify_model_card",
+      "min_hardware": "CUDA GPU recommended",
+      "compatibility_status": "requires_local_checkpoint_verification",
+      "vendor_reported_notes": "Do NOT silently substitute for pt-BR.",
+      "developer": "ResembleAI",
+      "version": "v3-single-lang",
+      "last_updated": "2026-06-10",
+      "dependencies": [
+        "chatterbox-tts",
+        "safetensors",
+        "base-assets:ResembleAI/chatterbox"
+      ],
+      "confidence_level": "medium",
+      "maintenance_status": "archived_research",
+      "category": "official",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-pt-pt",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        }
+      ]
+    },
+    {
+      "id": "chatterbox-multilingual-es-es",
+      "name": "Chatterbox Multilingual — Spain Spanish (Single Language Pack)",
+      "origin": "official",
+      "status": "archived_research",
+      "repository": "ResembleAI/Chatterbox-Multilingual-es-es",
+      "source_url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es",
+      "architecture": "Chatterbox Multilingual V3 single-language finetune (contains t3_es_es.safetensors)",
+      "params": "~500M",
+      "tasks": [
+        "tts"
+      ],
+      "languages": [
+        "es-ES"
+      ],
+      "dialect_specific": true,
+      "supports_paralinguistic_tags": false,
+      "supports_exaggeration": true,
+      "supports_cfg_weight": true,
+      "supports_language_tag": false,
+      "watermark": "PerTh",
+      "license": "verify_model_card",
+      "min_hardware": "CUDA GPU recommended",
+      "compatibility_status": "requires_local_checkpoint_verification",
+      "vendor_reported_notes": "Vendor reported Spanish dialect pack CER 0.28-0.55% (not reproduced here).",
+      "developer": "ResembleAI",
+      "version": "v3-single-lang",
+      "last_updated": "2026-06-10",
+      "dependencies": [
+        "chatterbox-tts",
+        "safetensors",
+        "base-assets:ResembleAI/chatterbox"
+      ],
+      "confidence_level": "medium",
+      "maintenance_status": "archived_research",
+      "category": "official",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        }
+      ]
+    },
+    {
+      "id": "chatterbox-turbo",
+      "name": "Chatterbox-Turbo",
+      "origin": "official",
+      "status": "archived_research",
+      "repository": "ResembleAI/chatterbox-turbo",
+      "source_url": "https://huggingface.co/ResembleAI/chatterbox-turbo",
+      "architecture": "Streamlined 350M + 1-step distilled speech-token-to-mel decoder + PerTh",
+      "params": "~350M",
+      "tasks": [
+        "tts"
+      ],
+      "languages": [
+        "en"
+      ],
+      "dialect_specific": false,
+      "supports_paralinguistic_tags": true,
+      "supports_exaggeration": false,
+      "supports_cfg_weight": false,
+      "supports_language_tag": false,
+      "watermark": "PerTh",
+      "license": "MIT",
+      "min_hardware": "Modest CUDA GPU (ONNX variant also exists: ResembleAI/chatterbox-turbo-ONNX)",
+      "compatibility_status": "requires_local_checkpoint_verification",
+      "known_issues": "Upstream GitHub issue #557 reported 10 of 19 paralinguistic tags tokenized; verify each tag before exposing.",
+      "developer": "ResembleAI",
+      "version": "turbo-2025-12",
+      "last_updated": "2025-12",
+      "dependencies": [
+        "chatterbox-tts",
+        "torch",
+        "safetensors"
+      ],
+      "confidence_level": "medium",
+      "maintenance_status": "archived_research",
+      "category": "official",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://huggingface.co/ResembleAI/chatterbox-turbo",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        }
+      ]
+    },
+    {
+      "id": "chatterbox-nano",
+      "name": "Chatterbox-Nano",
+      "origin": "official",
+      "status": "archived_research",
+      "repository": "ResembleAI/chatterbox-nano",
+      "source_url": "https://huggingface.co/ResembleAI/chatterbox-nano",
+      "architecture": "Streamlined 110M (same architecture family as Turbo) + 1-step decoder + PerTh",
+      "params": "~110M",
+      "tasks": [
+        "tts"
+      ],
+      "languages": [
+        "en"
+      ],
+      "dialect_specific": false,
+      "supports_paralinguistic_tags": true,
+      "supports_exaggeration": false,
+      "supports_cfg_weight": false,
+      "supports_language_tag": false,
+      "watermark": "PerTh",
+      "license": "MIT",
+      "min_hardware": "CPU-friendly (vendor reports ~3x realtime on 8 CPU cores; not benchmarked locally)",
+      "compatibility_status": "requires_local_checkpoint_verification",
+      "developer": "ResembleAI",
+      "version": "nano-2026-07",
+      "last_updated": "2026-07",
+      "dependencies": [
+        "chatterbox-tts",
+        "torch"
+      ],
+      "confidence_level": "medium",
+      "maintenance_status": "archived_research",
+      "category": "official",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://huggingface.co/ResembleAI/chatterbox-nano",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        }
+      ]
+    },
+    {
+      "id": "chatterbox-flash",
+      "name": "Chatterbox-Flash",
+      "origin": "official",
+      "status": "archived_research",
+      "repository": "ResembleAI/chatterbox-flash",
+      "source_url": "https://huggingface.co/ResembleAI/chatterbox-flash",
+      "architecture": "Block-diffusion parallel masked decoder + streaming (separate package: chatterbox-flash)",
+      "params": "verify_model_card",
+      "tasks": [
+        "tts"
+      ],
+      "languages": [
+        "en"
+      ],
+      "dialect_specific": false,
+      "supports_paralinguistic_tags": false,
+      "supports_exaggeration": false,
+      "supports_cfg_weight": false,
+      "supports_language_tag": false,
+      "watermark": "PerTh (verify card)",
+      "license": "verify_model_card",
+      "min_hardware": "GPU recommended; streaming focused",
+      "compatibility_status": "separate_package_required",
+      "developer": "ResembleAI",
+      "version": "flash-2026-07",
+      "last_updated": "2026-07",
+      "dependencies": [
+        "chatterbox-flash"
+      ],
+      "confidence_level": "low",
+      "maintenance_status": "archived_research",
+      "category": "experimental",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://huggingface.co/ResembleAI/chatterbox-flash",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        }
+      ]
+    },
+    {
+      "id": "dramabox-ltx23",
+      "name": "DramaBox (Sibling — NOT drop-in Chatterbox)",
+      "origin": "official_sibling",
+      "status": "verify_upstream",
+      "repository": "ResembleAI/Dramabox",
+      "source_url": "https://huggingface.co/ResembleAI/Dramabox",
+      "architecture": "LTX-2.3 3.3B audio-only DiT (flow matching) + Gemma 3 12B text embeddings",
+      "params": "3.3B (+ 12B text encoder)",
+      "tasks": [
+        "tts"
+      ],
+      "languages": [
+        "en"
+      ],
+      "dialect_specific": false,
+      "supports_paralinguistic_tags": false,
+      "supports_exaggeration": false,
+      "supports_cfg_weight": false,
+      "supports_language_tag": false,
+      "watermark": "verify_model_card",
+      "license": "LTX-2 Community License (NOT MIT)",
+      "min_hardware": "High-VRAM GPU required",
+      "compatibility_status": "incompatible_architecture_separate_adapter_required",
+      "developer": "ResembleAI",
+      "version": "ltx2.3",
+      "last_updated": "2026-06",
+      "dependencies": [
+        "LTX-2.3 DiT",
+        "Gemma 3 12B text encoder"
+      ],
+      "confidence_level": "medium",
+      "maintenance_status": "verify_upstream",
+      "category": "experimental",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://huggingface.co/ResembleAI/Dramabox",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        }
+      ]
+    },
+    {
+      "id": "community-ptbr-mlx",
+      "name": "Chatterbox-Multilingual-pt-br-MLX (Community Port)",
+      "origin": "community",
+      "status": "community_maintained",
+      "repository": "theoracleguy/Chatterbox-Multilingual-pt-br-MLX",
+      "source_url": "https://huggingface.co/theoracleguy/Chatterbox-Multilingual-pt-br-MLX",
+      "architecture": "MLX conversion of ResembleAI/Chatterbox-Multilingual-pt-br",
+      "params": "~500M",
+      "tasks": [
+        "tts"
+      ],
+      "languages": [
+        "pt-BR"
+      ],
+      "dialect_specific": true,
+      "supports_paralinguistic_tags": false,
+      "supports_exaggeration": false,
+      "supports_cfg_weight": false,
+      "supports_language_tag": false,
+      "watermark": "verify_watermark_preservation",
+      "license": "verify_model_card",
+      "min_hardware": "Apple Silicon (MLX)",
+      "compatibility_status": "community_unverified_requires_audit",
+      "developer": "theoracleguy (community)",
+      "version": "unpinned",
+      "last_updated": "unverified",
+      "dependencies": [
+        "mlx",
+        "Apple Silicon macOS"
+      ],
+      "confidence_level": "low",
+      "maintenance_status": "active_community_unverified",
+      "category": "community",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://huggingface.co/theoracleguy/Chatterbox-Multilingual-pt-br-MLX",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        }
+      ]
+    },
+    {
+      "id": "community-tts-server",
+      "name": "Chatterbox-TTS-Server (Community Self-Hosted Server)",
+      "origin": "community",
+      "status": "community_maintained",
+      "repository": "devnen/Chatterbox-TTS-Server",
+      "source_url": "https://github.com/devnen/Chatterbox-TTS-Server",
+      "architecture": "OpenAI-compatible REST API + Web UI wrapper around Chatterbox family",
+      "params": "wrapper",
+      "tasks": [
+        "tts"
+      ],
+      "languages": [
+        "en",
+        "multilingual_depends_on_loaded_model"
+      ],
+      "dialect_specific": false,
+      "supports_paralinguistic_tags": false,
+      "supports_exaggeration": true,
+      "supports_cfg_weight": true,
+      "supports_language_tag": false,
+      "watermark": "inherits_backend",
+      "license": "verify_repo",
+      "min_hardware": "Depends on selected backend",
+      "compatibility_status": "community_reference_only",
+      "developer": "devnen (community)",
+      "version": "unpinned",
+      "last_updated": "unverified",
+      "dependencies": [
+        "FastAPI",
+        "Chatterbox backend"
+      ],
+      "confidence_level": "medium",
+      "maintenance_status": "active_community_unverified",
+      "category": "community",
+      "provenance": [
+        {
+          "source": "v3.0_seed_catalog",
+          "url": "https://github.com/devnen/Chatterbox-TTS-Server",
+          "verified_at": "2026-12-26",
+          "method": "static_snapshot_carryover"
+        }
+      ]
+    }
+  ],
+  "online_probe": {
+    "status": "BLOCKED",
+    "reason": "Offline mode (pass --online to query official APIs on demand)."
+  }
+}

@@ -1,0 +1,51 @@
+# Changelog — Chatterbox Next
+
+## v3.2.0 (2026-12-27)
+
+### Adicionado
+- **Scripts reproduzíveis de validação real (`scripts/`):**
+  - `scripts/validate_tts_real.py`: validação TTS real sem auto-download (`--allow-download`).
+  - `scripts/validate_ptbr_real.py`: corpus `pt-BR` com 7 categorias (curtas, longas, pontuação/acentuação, números/moeda, datas/horas, perguntas e homógrafos), separando preflight automático de áudio real e escuta humana.
+  - `scripts/validate_watermark_perth.py`: verifica `PerthImplicitWatermarker` e detecta o bug real `setuptools >= 82` (`pkg_resources` removido; issues `#480` e `Perth #23`).
+- **Relatórios obrigatórios da v3.2:** `PTBR_VALIDATION_REPORT.md`, `CROSS_PLATFORM_TEST_REPORT.md`, `UPSTREAM_INTEGRATION_REPORT.md`, `INFERENCE_REPORT.md`, `VOICE_CONVERSION_REPORT.md`, `WATERMARK_REPORT.md`.
+- **Verificação online real (via pesquisa web em `2026-12-27`):**
+  - Metadata oficial verificada de `ResembleAI/Chatterbox-Multilingual-pt-br` (step `137400`, `292` tensors, `2.143.990.296` bytes, SHA-256 `074aaf65255eb9cb960288f7cc72e09d3b5008f6e0b14868c0d4e5b0bd7cbb6c`).
+  - Histórico completo PyPI `chatterbox-tts` (`0.1` a `0.1.7`, `2026-03-26`) e lacuna documentada (`nano=True` / `t3_model="v3"` apenas no GitHub source `ab55923`).
+- **Testes automatizados (`tests/test_chatterbox_next_v3_2.py`):** 4 novos testes (total: **29 testes**).
+
+### Preservado
+- Todos os módulos da v3.0 e v3.1, 13 testes v3.0 e 12 testes v3.1.
+
+## v3.1.0 (2026-12-27)
+
+### Adicionado
+- **Live Model Discovery Engine (`modules/model_discovery/discovery.py`, `catalog.json` v3.1.0):**
+  - Novos metadados padronizados por modelo: `developer`, `version`, `last_updated`, `dependencies`, `confidence_level`, `maintenance_status`, `category` (`official`/`community`/`experimental`/`deprecated`) e `provenance`.
+  - Comparação lado a lado de modelos (`compare_models` / `--compare`).
+  - Detecção de modelos arquivados/sem manutenção aparente (`detect_unmaintained` / `--stale-report`).
+  - Probe online sob demanda expandido para GitHub Releases e Tags.
+- **Live Update Monitor (`modules/update_intelligence/monitor.py`, `backup_guard.py`):**
+  - `probe_live_updates()` sob demanda (GitHub Releases, Tags, Commits e PyPI).
+  - `detect_api_changes()` para detectar APIs removidas ou modificadas.
+  - `generate_compatibility_report()` com portão explícito de aprovação (`approval_required_before_applying`).
+  - `list_backups()` e `rollback_from_backup()` com `dry_run=True` por padrão e validação SHA-256.
+- **Cross-Platform Hardware & Performance Lab (`modules/hardware_lab/diagnostics.py`):**
+  - Leitura de RAM multiplataforma sem depender exclusivamente de `/proc/meminfo`: Linux (`/proc/meminfo`), macOS (`sysctl` + `vm_stat`) e Windows 10/11 (`ctypes` `GlobalMemoryStatusEx`).
+  - Separação explícita entre valores `measured`, `estimated` e `unverified` (`unverified_fields`).
+  - Estimativa de compatibilidade (`estimate_model_compatibility`) e lista de dependências ausentes.
+- **Real Inference Testing Engine (`modules/testing/inference_engine.py`):**
+  - Testes estruturados para TTS, Voice Conversion e Watermark com status estritos (`PASS`/`FAIL`/`BLOCKED`/`UNVERIFIED`).
+  - Bloqueio de download automático de pesos (`allow_download=False`), exigência de consentimento para VC e não-suposição de suporte a watermark.
+- **Integração entre módulos (`modules/creator_lab/pipeline.py`):**
+  - Orquestrador unificado conectando Discovery → Update Monitor → Hardware Lab → Multilingual Lab → Inference Engine → Audio Quality Lab.
+- **Compatibilidade Claude Skills (`references/claude-skills-env.md`):**
+  - Matriz explícita de diferenças e permissões entre `Claude.ai` e `Claude Code`.
+- **Testes automatizados (`tests/test_chatterbox_next_v3_1.py`):**
+  - 12 novos testes unitários/integração preservando os 13 testes da v3.0.
+
+### Preservado
+- Todos os módulos e dados da v3.0 (`model_discovery`, `update_intelligence`, `hardware_lab`, `multilingual_lab`, `creator_lab`, `audio_quality`, `testing`, `references/`).
+- `Chatterbox Studio` mantido honestamente como blueprint arquitetural (`architecture_blueprint_only`).
+
+## v3.0.0 (2026-12-26)
+- Evolução modular da v2 com 7 módulos stdlib-only, catálogo inicial (12 entradas), Multilingual Lab 2.0, Creator Lab 2.0, Audio Quality Lab, suíte de validação e 13 testes unitários.

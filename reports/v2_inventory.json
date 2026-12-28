@@ -1,0 +1,32 @@
+{
+  "backup_zip": "backups/chatterbox-next-skill-v2-original.zip",
+  "sha256": "da4581b52c65056e206e4440545cf0e47d9524fa5c23546ef4927c639bee16a9",
+  "file_count": 6,
+  "total_bytes": 19629,
+  "files": [
+    {
+      "name": "chatterbox-next-skill/README.md",
+      "bytes": 1009
+    },
+    {
+      "name": "chatterbox-next-skill/SKILL.md",
+      "bytes": 11683
+    },
+    {
+      "name": "chatterbox-next-skill/references/creator-lab.md",
+      "bytes": 1471
+    },
+    {
+      "name": "chatterbox-next-skill/references/baseline-0.1.2.md",
+      "bytes": 2402
+    },
+    {
+      "name": "chatterbox-next-skill/references/model-integration-checklist.md",
+      "bytes": 1863
+    },
+    {
+      "name": "chatterbox-next-skill/references/multilingual-lab.md",
+      "bytes": 1201
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "generated_at_utc": "2026-12-27T19:14:42.293491+00:00",
+  "engine_version": "3.1.0",
+  "environment": {
+    "os": "Linux",
+    "python": "3.11.2",
+    "profile": "cpu_only",
+    "chatterbox_tts": null,
+    "torch": null,
+    "perth": false
+  },
+  "summary_counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 3,
+    "UNVERIFIED": 0
+  },
+  "tests": [
+    {
+      "test": "tts_inference",
+      "status": "BLOCKED",
+      "evidence": "Cannot execute real TTS inference. Missing prerequisites: chatterbox-tts, torch, local_weights_path (auto-download disabled).",
+      "model_id": "chatterbox-original-0.1.2",
+      "missing_prerequisites": [
+        "chatterbox-tts",
+        "torch",
+        "local_weights_path (auto-download disabled)"
+      ],
+      "allow_download": false
+    },
+    {
+      "test": "voice_conversion",
+      "status": "BLOCKED",
+      "evidence": "Voice Conversion requires explicit recorded consent (authorized_consent=True).",
+      "model_id": "chatterbox-vc-0.1.2"
+    },
+    {
+      "test": "watermark_support",
+      "status": "BLOCKED",
+      "evidence": "Model declares 'PerTh', but resemble-perth/perth is not installed in this environment.",
+      "model_id": "chatterbox-original-0.1.2"
+    }
+  ]
+}

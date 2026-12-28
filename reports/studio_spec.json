@@ -1,0 +1,79 @@
+{
+  "component": "Chatterbox Studio",
+  "status": "architecture_blueprint_only",
+  "default_bind_host": "127.0.0.1",
+  "decoupled_from_engine": true,
+  "replaces_skill": false,
+  "panels": [
+    {
+      "panel_id": "dashboard",
+      "title": "Main Dashboard",
+      "responsibility": "Active backend, hardware profile, watermark status, recent projects.",
+      "core_module_dependency": "modules.hardware_lab.diagnostics",
+      "requires_gpu": false
+    },
+    {
+      "panel_id": "model_selector",
+      "title": "Model Selection",
+      "responsibility": "Verified official/community badges, license warning (MIT vs LTX-2), language filter.",
+      "core_module_dependency": "modules.model_discovery.discovery",
+      "requires_gpu": false
+    },
+    {
+      "panel_id": "voice_config",
+      "title": "Voice Configuration",
+      "responsibility": "Authorized voice profiles, consent/expiration badges, reference clip QA, TTS vs VC switch.",
+      "core_module_dependency": "modules.creator_lab.manifest",
+      "requires_gpu": false
+    },
+    {
+      "panel_id": "text_input",
+      "title": "Text Input & Preflight",
+      "responsibility": "pt-BR/en/es selector, non-destructive lexicon preview, safe chunks, inline tag checks.",
+      "core_module_dependency": "modules.multilingual_lab.normalizer",
+      "requires_gpu": false
+    },
+    {
+      "panel_id": "generation",
+      "title": "Generation Controls",
+      "responsibility": "Backend-declared parameters only, chunk/token limits, progress & cancel.",
+      "core_module_dependency": "core.registry (runtime adapter)",
+      "requires_gpu": false
+    },
+    {
+      "panel_id": "playback",
+      "title": "Playback & A/B Compare",
+      "responsibility": "Waveform playback, Take A vs Take B comparison, objective signal metrics.",
+      "core_module_dependency": "modules.audio_quality.analyzer",
+      "requires_gpu": false
+    },
+    {
+      "panel_id": "history",
+      "title": "History & Take Approval",
+      "responsibility": "Deterministic cache_key, seed, model revision, draft/approved/rejected workflow.",
+      "core_module_dependency": "modules.creator_lab.manifest",
+      "requires_gpu": false
+    },
+    {
+      "panel_id": "export",
+      "title": "Export Manager",
+      "responsibility": "Atomic WAV export, optional LUFS master copy, sidecar metadata, subtitles labeled measured/estimated.",
+      "core_module_dependency": "modules.audio_quality.analyzer",
+      "requires_gpu": false
+    },
+    {
+      "panel_id": "diagnostics",
+      "title": "Diagnostics",
+      "responsibility": "Live OS/Python/PyTorch/CUDA/VRAM/RAM/disk probe, PerTh check, PASS/FAIL/BLOCKED/UNVERIFIED.",
+      "core_module_dependency": "modules.testing.runner",
+      "requires_gpu": false
+    },
+    {
+      "panel_id": "projects",
+      "title": "Project Manager",
+      "responsibility": "Characters, scenes, branching game dialogue, batch queue, independent segment retry.",
+      "core_module_dependency": "modules.creator_lab.manifest",
+      "requires_gpu": false
+    }
+  ]
+}

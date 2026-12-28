@@ -1,0 +1,18 @@
+{
+  "suite_id": "chatterbox-next-multilingual-v3",
+  "priority_order": ["pt-BR", "en", "es"],
+  "cases": [
+    { "id": "ptbr_nasals", "language": "pt-BR", "category": "accents", "text": "Na manhã de São João, o coração do capitão bateu mais forte diante da multidão." },
+    { "id": "ptbr_currency_date", "language": "pt-BR", "category": "normalization", "text": "O Dr. Carlos pagou R$ 1.234,56 na Av. Paulista em 25/12/2026, às 14h30, via PIX." },
+    { "id": "ptbr_ordinals_abbr", "language": "pt-BR", "category": "ordinals", "text": "Ela ficou em 1º lugar na 2ª etapa. Veja a pág. 42, vol. 3, etc." },
+    { "id": "ptbr_homographs", "language": "pt-BR", "category": "phonetic", "text": "Senti muita sede antes de chegar à sede da empresa para colher o manjericão com uma colher." },
+    { "id": "ptbr_dialect", "language": "pt-BR", "category": "dialect_ptbr", "text": "Tia, hoje o dia está lindo na cidade! Vamos pegar o ônibus no Brasil inteiro?" },
+    { "id": "ptbr_acronyms", "language": "pt-BR", "category": "acronyms", "text": "Segundo o IBGE e o SUS, o cadastro aceita CPF ou CNPJ e relatório da ONU." },
+    { "id": "ptbr_loanwords", "language": "pt-BR", "category": "mixed_language", "text": "Faça o upload, leia o feedback da equipe e só depois faça o deploy." },
+    { "id": "ptbr_long", "language": "pt-BR", "category": "chunking", "text": "Quando o projeto começou, ninguém imaginava que um script simples viraria um estúdio modular de voz. Cada melhoria nasceu de testes reais, audição atenta e validação técnica sem perder compatibilidade." },
+    { "id": "en_narration", "language": "en", "category": "baseline", "text": "Dr. Carter checked the telemetry log at 14:30 before starting the second run." },
+    { "id": "en_tags", "language": "en", "category": "paralinguistic_turbo_nano_only", "text": "[chuckle] That worked on the very first take — nice!" },
+    { "id": "es_questions", "language": "es", "category": "punctuation", "text": "¿Cuándo llegaste a Madrid? ¡No puedo creer que ya esté lloviendo otra vez!" },
+    { "id": "es_names", "language": "es", "category": "accents", "text": "El niño mañana estudiará español con José en la estación de tren." }
+  ]
+}
