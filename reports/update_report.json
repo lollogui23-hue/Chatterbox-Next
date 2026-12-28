@@ -1,0 +1,36 @@
+{
+  "current_version": "0.1.2",
+  "target_version": "0.1.7",
+  "upgrade_available": true,
+  "risk_level": "HIGH",
+  "highlights_count": 7,
+  "highlights": [
+    "Multilingual Chatterbox (23 languages) introduced",
+    "Chatterbox-Turbo (350M, 1-step decoder, inline paralinguistic tags, ONNX) released Dec 2025",
+    "Latest verified PyPI chatterbox-tts release observed in public references",
+    "Chatterbox Multilingual V3 (25 languages incl. 4 dialects + 6 Single-Language Packs: pt-BR, pt-PT, es-MX, es-ES, zh, hi)",
+    "Embedded PerTh watermarking highlighted for EU AI Act Article 50 alignment",
+    "Chatterbox-Nano (110M CPU) and Chatterbox-Flash (block-diffusion streaming) announced July 2026",
+    "resemble-ai/chatterbox marked retired research (no active upstream support/updates); remains public under MIT license."
+  ],
+  "breaking_changes": [
+    "Multilingual model uses a separate tokenizer/vocab and class (mtl_tts / ChatterboxMultilingualTTS) from legacy 0.1.2 EnTokenizer.",
+    "Check dependency pins and model filenames carefully when jumping from 0.1.2 to 0.1.7.",
+    "Single-Language Pack pt-BR uses multilingual T3 vocab 2454 / S3 vocab 8194 / s3gen_v3.pt plus companion base assets.",
+    "No future official security/dependency patches expected upstream; rely on community audits, pinned revisions, and backups."
+  ],
+  "recommendation": "Create a verified SHA-256 backup via backup_guard.py, test in an isolated venv, and compare checkpoints before overwriting any working installation.",
+  "external_access_required_for_live_check": true,
+  "background_monitoring_note": "On-demand checks only; continuous monitoring requires external scheduling.",
+  "dependency_diff": null,
+  "api_diff": null,
+  "approval_required_before_applying": true,
+  "approval_reasons": [
+    "structural_or_breaking_changes",
+    "model_or_package_upgrade"
+  ],
+  "live_probe": {
+    "status": "BLOCKED",
+    "reason": "Offline mode (pass --online to query GitHub/PyPI on demand)."
+  }
+}

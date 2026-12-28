@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-27",
+  "timeline": [
+    {
+      "version": "0.1.2",
+      "date": "2025-06-12",
+      "channel": "github_release_and_pypi",
+      "highlights": [
+        "Initial tagged GitHub release (v0.1.2) — English TTS (EnTokenizer) + S3Gen VC",
+        "PR #35 CPU/MPS support, PR #81/#82 safetensors migration, PR #155 Min_P sampler"
+      ],
+      "breaking_changes": []
+    },
+    {
+      "version": "0.1.3-0.1.6",
+      "date": "2025-09 to 2026-02",
+      "channel": "pypi_and_master",
+      "highlights": [
+        "Multilingual Chatterbox (23 languages) introduced",
+        "Chatterbox-Turbo (350M, 1-step decoder, inline paralinguistic tags, ONNX) released Dec 2025"
+      ],
+      "breaking_changes": [
+        "Multilingual model uses a separate tokenizer/vocab and class (mtl_tts / ChatterboxMultilingualTTS) from legacy 0.1.2 EnTokenizer."
+      ]
+    },
+    {
+      "version": "0.1.7",
+      "date": "2026-03-26",
+      "channel": "pypi",
+      "highlights": [
+        "Latest verified PyPI chatterbox-tts release observed in public references"
+      ],
+      "breaking_changes": [
+        "Check dependency pins and model filenames carefully when jumping from 0.1.2 to 0.1.7."
+      ]
+    },
+    {
+      "version": "multilingual-v3-pack",
+      "date": "2026-06-10",
+      "channel": "huggingface_and_blog",
+      "highlights": [
+        "Chatterbox Multilingual V3 (25 languages incl. 4 dialects + 6 Single-Language Packs: pt-BR, pt-PT, es-MX, es-ES, zh, hi)",
+        "Embedded PerTh watermarking highlighted for EU AI Act Article 50 alignment",
+        "Chatterbox-Nano (110M CPU) and Chatterbox-Flash (block-diffusion streaming) announced July 2026"
+      ],
+      "breaking_changes": [
+        "Single-Language Pack pt-BR uses multilingual T3 vocab 2454 / S3 vocab 8194 / s3gen_v3.pt plus companion base assets."
+      ]
+    },
+    {
+      "version": "upstream-archive-2026-08",
+      "date": "2026-08",
+      "channel": "github",
+      "highlights": [
+        "resemble-ai/chatterbox marked retired research (no active upstream support/updates); remains public under MIT license."
+      ],
+      "breaking_changes": [
+        "No future official security/dependency patches expected upstream; rely on community audits, pinned revisions, and backups."
+      ]
+    }
+  ],
+  "verified_pypi_releases": [
+    {
+      "version": "0.1.7",
+      "date": "2026-03-26",
+      "notes": "Latest PyPI release; wheel 108.5 kB, sdist 84.8 kB."
+    },
+    {
+      "version": "0.1.6",
+      "date": "2025-12-15"
+    },
+    {
+      "version": "0.1.5",
+      "date": "2025-12-12"
+    },
+    {
+      "version": "0.1.4",
+      "date": "2025-09-04"
+    },
+    {
+      "version": "0.1.3",
+      "date": "2025-09-04"
+    },
+    {
+      "version": "0.1.2",
+      "date": "2025-06-13",
+      "github_tag": "v0.1.2",
+      "commit": "eb90621"
+    },
+    {
+      "version": "0.1.1",
+      "date": "2025-05-28"
+    },
+    {
+      "version": "0.1",
+      "date": "2025-05-28"
+    }
+  ],
+  "known_critical_issues": [
+    {
+      "id": "perth-setuptools-82",
+      "refs": [
+        "resemble-ai/chatterbox#480",
+        "resemble-ai/Perth#23"
+      ],
+      "description": "resemble-perth 1.0.1 imports pkg_resources, removed in setuptools>=82, silently turning PerthImplicitWatermarker into None.",
+      "fixes": [
+        "pip install 'setuptools<82'",
+        "pip install 'git+https://github.com/resemble-ai/Perth.git@master'"
+      ]
+    },
+    {
+      "id": "pypi-vs-source-gap",
+      "description": "nano=True and t3_model='v3' are present in GitHub source (master ab55923) but absent from PyPI 0.1.7 wheel."
+    }
+  ]
+}

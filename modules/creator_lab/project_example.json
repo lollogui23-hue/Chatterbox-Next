@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "demo-creator-lab-v3",
+  "title": "Demo Creator Lab 2.0 (pt-BR + en + es)",
+  "default_language": "pt-BR",
+  "template": "game_dialogue",
+  "lexicon_path": "modules/multilingual_lab/lexicon_ptbr.example.json",
+  "loudness_target_lufs": -16.0,
+  "watermark_required": true,
+  "is_synthetic_disclosure": "Synthetic audio generated locally with PerTh watermark enabled where supported.",
+  "backends": {
+    "ptbr-pack": {
+      "model_id": "ResembleAI/Chatterbox-Multilingual-pt-br",
+      "model_revision": null,
+      "supported_languages": ["pt-BR"],
+      "tasks": ["tts"],
+      "supports_paralinguistic_tags": false,
+      "license_id": "verify_model_card"
+    },
+    "en-turbo": {
+      "model_id": "ResembleAI/chatterbox-turbo",
+      "model_revision": null,
+      "supported_languages": ["en"],
+      "tasks": ["tts"],
+      "supports_paralinguistic_tags": true,
+      "license_id": "MIT"
+    },
+    "es-pack": {
+      "model_id": "ResembleAI/Chatterbox-Multilingual-es-es",
+      "model_revision": null,
+      "supported_languages": ["es-ES"],
+      "tasks": ["tts"],
+      "supports_paralinguistic_tags": false,
+      "license_id": "verify_model_card"
+    },
+    "vc-s3gen": {
+      "model_id": "ResembleAI/chatterbox",
+      "model_revision": null,
+      "supported_languages": ["pt-BR", "en", "es-ES"],
+      "tasks": ["vc"],
+      "supports_paralinguistic_tags": false,
+      "license_id": "MIT"
+    }
+  },
+  "speakers": [
+    {
+      "id": "heroina_br",
+      "display_name": "Heroína (Voz Própria)",
+      "role": "Protagonist",
+      "languages": ["pt-BR"],
+      "reference_audio_path": "speakers/heroina_br/ref.wav",
+      "default_backend_id": "ptbr-pack",
+      "consent": {
+        "status": "self_owned",
+        "holder": "Project Author",
+        "scope": "Prototype game dialogue",
+        "recorded_at": "2026-12-26",
+        "expires_at": null
+      }
+    },
+    {
+      "id": "guide_en",
+      "display_name": "Guide EN (Authorized)",
+      "role": "Companion",
+      "languages": ["en"],
+      "reference_audio_path": "speakers/guide_en/ref.wav",
+      "default_backend_id": "en-turbo",
+      "consent": {
+        "status": "authorized",
+        "holder": "Example Authorized Talent",
+        "scope": "Internal testing only",
+        "recorded_at": "2026-12-26",
+        "expires_at": "2027-12-26"
+      }
+    },
+    {
+      "id": "merchant_es",
+      "display_name": "Mercader ES (Authorized)",
+      "role": "NPC",
+      "languages": ["es-ES"],
+      "reference_audio_path": "speakers/merchant_es/ref.wav",
+      "default_backend_id": "es-pack",
+      "consent": {
+        "status": "authorized",
+        "holder": "Example Authorized Talent",
+        "scope": "Internal testing only",
+        "recorded_at": "2026-12-26",
+        "expires_at": "2027-12-26"
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "sc01.line001",
+      "scene_id": "scene_01",
+      "branch_id": "intro_default",
+      "speaker_id": "heroina_br",
+      "backend_id": "ptbr-pack",
+      "task": "tts",
+      "language": "pt-BR",
+      "text": "Olá! No dia 26/12/2026, o Dr. João confirmou o envio de R$ 1.234,56 via PIX.",
+      "emotion": "warm",
+      "pause_before_ms": 0,
+      "pause_after_ms": 300,
+      "crossfade_ms": 10,
+      "timing": { "timing_source": "none", "target_start_ms": null, "target_end_ms": null, "actual_duration_ms": null },
+      "generation_settings": { "exaggeration": 0.5, "cfg_weight": 0.5, "temperature": 0.8 },
+      "seed": 42,
+      "status": "pending",
+      "approval": "draft"
+    },
+    {
+      "id": "sc01.line002",
+      "scene_id": "scene_01",
+      "branch_id": "intro_default",
+      "speaker_id": "guide_en",
+      "backend_id": "en-turbo",
+      "task": "tts",
+      "language": "en",
+      "text": "[chuckle] Good news — the northern bridge is finally open.",
+      "emotion": "cheerful",
+      "pause_before_ms": 150,
+      "pause_after_ms": 250,
+      "crossfade_ms": 10,
+      "timing": { "timing_source": "estimated", "target_start_ms": 4000, "target_end_ms": 7200, "actual_duration_ms": null },
+      "generation_settings": { "temperature": 0.8 },
+      "seed": 7,
+      "status": "pending",
+      "approval": "draft"
+    },
+    {
+      "id": "sc01.line003",
+      "scene_id": "scene_01",
+      "branch_id": "shop_branch",
+      "speaker_id": "merchant_es",
+      "backend_id": "es-pack",
+      "task": "tts",
+      "language": "es-ES",
+      "text": "¿Buscas provisiones para el viaje? ¡Aquí tienes lo mejor!",
+      "emotion": "friendly",
+      "pause_before_ms": 100,
+      "pause_after_ms": 300,
+      "crossfade_ms": 10,
+      "timing": { "timing_source": "none", "target_start_ms": null, "target_end_ms": null, "actual_duration_ms": null },
+      "generation_settings": { "exaggeration": 0.5, "cfg_weight": 0.5 },
+      "seed": 13,
+      "status": "pending",
+      "approval": "draft"
+    }
+  ]
+}

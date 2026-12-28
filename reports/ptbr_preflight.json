@@ -1,0 +1,87 @@
+{
+  "language": "pt-BR",
+  "corpus_size": 7,
+  "automatic_preflight": "PASS",
+  "real_audio_status": "BLOCKED",
+  "human_listening_status": "UNVERIFIED",
+  "cases": [
+    {
+      "id": "short_greeting",
+      "category": "short",
+      "text": "Olá, tudo bem?",
+      "chunk_count": 1,
+      "warnings": [],
+      "preflight_status": "PASS",
+      "audio_generation_status": "BLOCKED",
+      "human_listening_status": "UNVERIFIED"
+    },
+    {
+      "id": "long_narrative",
+      "category": "long",
+      "text": "Hoje pela manhã caminhamos pela orla de Copacabana enquanto a brisa suave vinha do mar e as pessoas começavam a abrir as barracas para mais um dia ensolarado no Rio de Janeiro.",
+      "chunk_count": 1,
+      "warnings": [],
+      "preflight_status": "PASS",
+      "audio_generation_status": "BLOCKED",
+      "human_listening_status": "UNVERIFIED"
+    },
+    {
+      "id": "punctuation_accents",
+      "category": "punctuation_accents",
+      "text": "Atenção: não esqueça o pão, o café e o açúcar; afinal, amanhã é feriado!",
+      "chunk_count": 1,
+      "warnings": [],
+      "preflight_status": "PASS",
+      "audio_generation_status": "BLOCKED",
+      "human_listening_status": "UNVERIFIED"
+    },
+    {
+      "id": "numbers_currency",
+      "category": "numbers",
+      "text": "O pedido custou R$ 1.234,56 e foi dividido em 3 parcelas sem juros.",
+      "chunk_count": 1,
+      "warnings": [
+        "Currency (R$) detected: verify natural reais/centavos expansion.",
+        "Comma decimal detected: confirm pt-BR normalizer does not pause at ','."
+      ],
+      "preflight_status": "PASS",
+      "audio_generation_status": "BLOCKED",
+      "human_listening_status": "UNVERIFIED"
+    },
+    {
+      "id": "dates_times",
+      "category": "dates",
+      "text": "A reunião está marcada para 27/12/2026, às 14h30, na sala principal.",
+      "chunk_count": 1,
+      "warnings": [
+        "Date pattern detected: verify day/month order matches target locale.",
+        "Time pattern (e.g., 14h30) detected: verify spoken horas/minutos."
+      ],
+      "preflight_status": "PASS",
+      "audio_generation_status": "BLOCKED",
+      "human_listening_status": "UNVERIFIED"
+    },
+    {
+      "id": "questions_intonation",
+      "category": "questions",
+      "text": "Você prefere sair agora ou esperar mais quinze minutos?",
+      "chunk_count": 1,
+      "warnings": [],
+      "preflight_status": "PASS",
+      "audio_generation_status": "BLOCKED",
+      "human_listening_status": "UNVERIFIED"
+    },
+    {
+      "id": "homographs",
+      "category": "homographs",
+      "text": "Na sede da empresa, ele sentiu sede depois de pegar uma colher e colher os frutos.",
+      "chunk_count": 1,
+      "warnings": [
+        "Potential pt-BR homograph(s) requiring listening check: sede, colher."
+      ],
+      "preflight_status": "PASS",
+      "audio_generation_status": "BLOCKED",
+      "human_listening_status": "UNVERIFIED"
+    }
+  ]
+}

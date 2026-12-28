@@ -1,0 +1,92 @@
+{
+  "os": {
+    "system": "Linux",
+    "release": "6.12.105+",
+    "version": "#1 SMP Sat Sep 19 19:37:41 UTC 2026",
+    "machine": "x86_64",
+    "processor": "unverified",
+    "platform": "Linux-6.12.105+-x86_64-with-glibc2.36"
+  },
+  "python": {
+    "version": "3.11.2",
+    "executable": "python3",
+    "in_venv": false
+  },
+  "cpu_logical_cores": 2,
+  "ram": {
+    "total_gb": 7.76,
+    "available_gb": 6.96,
+    "method": "/proc/meminfo",
+    "measurement_type": "measured"
+  },
+  "disk": {
+    "path": ".",
+    "total_gb": 19.94,
+    "free_gb": 19.5,
+    "measurement_type": "measured"
+  },
+  "tools": {
+    "ffmpeg": "ffmpeg",
+    "git": "git"
+  },
+  "nvidia_smi": null,
+  "accelerator": {
+    "torch_installed": false,
+    "torch_version": null,
+    "cuda_available": false,
+    "mps_available": false,
+    "cuda_version": null,
+    "gpus": [],
+    "measurement_type": "unverified_torch_missing"
+  },
+  "packages": {
+    "chatterbox-tts": null,
+    "chatterbox-flash": null,
+    "torch": null,
+    "torchaudio": null,
+    "transformers": null,
+    "diffusers": null,
+    "safetensors": null,
+    "resemble-perth": null,
+    "perth": null,
+    "soundfile": null,
+    "librosa": null,
+    "onnxruntime": "1.32.0",
+    "mlx": null,
+    "gradio": null,
+    "fastapi": "0.139.2"
+  },
+  "unverified_fields": [
+    "nvidia_smi_driver_and_vram",
+    "torch_cuda_mps_runtime"
+  ],
+  "benchmarks_executed": false,
+  "benchmarks_note": "No synthesis benchmarks executed in this diagnostic probe (requires installed runtime + model weights).",
+  "execution_guidance": {
+    "profile": "cpu_only",
+    "missing_dependencies": [
+      "chatterbox-tts",
+      "torch",
+      "resemble-perth"
+    ],
+    "recommendations": [
+      "No active GPU accelerator detected (CPU mode): 500M Multilingual V3 / pt-BR will run slowly; keep chunks short.",
+      "For fast CPU-only English synthesis, consider Chatterbox-Nano (110M). For pt-BR, plan for higher latency or external CUDA host.",
+      "Available RAM is low (6.96 GB): load only one backend at a time and keep batch size = 1.",
+      "chatterbox-tts is not installed in this Python env — runtime inference tests will be BLOCKED.",
+      "PerTh package not detected in this env — verify watermark availability before claiming provenance."
+    ]
+  },
+  "compatibility_estimate": {
+    "measurement_type": "estimated",
+    "params_hint": "~500M",
+    "estimated_tier": "cpu_slow",
+    "issues_found": [
+      "Runtime packages missing (chatterbox-tts and/or torch)."
+    ],
+    "possible_bottlenecks": [
+      "No active GPU accelerator; 500M models run slowly on CPU."
+    ],
+    "note": "Estimate only — real inference compatibility must be confirmed by modules.testing.inference_engine."
+  }
+}

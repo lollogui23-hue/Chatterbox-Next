@@ -1,0 +1,65 @@
+name: Cross-platform tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ['3.9', '3.13']
+        # Ubuntu 26.04 (ubuntu-latest) não oferece Python 3.9; usa 24.04 nesse caso.
+        exclude:
+          - os: ubuntu-latest
+            python-version: '3.9'
+        include:
+          - os: ubuntu-24.04
+            python-version: '3.9'
+          # macOS em Intel, além do arm64 de macos-latest.
+          - os: macos-15-intel
+            python-version: '3.9'
+          - os: macos-15-intel
+            python-version: '3.13'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Show environment
+        run: python -c "import platform,sys; print(platform.platform()); print(sys.version)"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run validation suite
+        run: python -m modules.testing.runner --out reports/validation_report_ci.json
+
+      - name: Collect hardware diagnostics
+        run: python -m modules.hardware_lab.diagnostics --out reports/hardware_snapshot_ci.json
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: validation-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: |
+            reports/validation_report_ci.json
+            reports/hardware_snapshot_ci.json
+          if-no-files-found: warn

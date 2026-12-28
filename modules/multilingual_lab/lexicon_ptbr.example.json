@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "language": "pt-BR",
+  "entries": [
+    { "term": "PIX", "replacement": "pics", "match_case": true, "whole_word": true, "notes": "Avoid P-I-X spelling." },
+    { "term": "SUS", "replacement": "sús", "match_case": true, "whole_word": true, "notes": "Word reading in Brazil." },
+    { "term": "ONU", "replacement": "ônu", "match_case": true, "whole_word": true, "notes": "Closed initial o." },
+    { "term": "TTS", "replacement": "tê tê ésse", "match_case": true, "whole_word": true, "notes": "Technical letter reading." },
+    { "term": "IA", "replacement": "í á", "match_case": true, "whole_word": true, "notes": "Portuguese letter reading." }
+  ]
+}

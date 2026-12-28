@@ -1,0 +1,79 @@
+{
+  "generated_at_utc": "2026-12-27T19:14:42.461414+00:00",
+  "skill_version": "3.2.0",
+  "summary_counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED": 6,
+    "UNVERIFIED": 1
+  },
+  "unit_tests_run": 29,
+  "checks": [
+    {
+      "id": "skill_structure_and_docs",
+      "category": "structure",
+      "status": "PASS",
+      "evidence": "All required v3.2 files present."
+    },
+    {
+      "id": "environment_hardware_probe",
+      "category": "installation_and_env",
+      "status": "PASS",
+      "evidence": "OS=Linux Python=3.11.2 profile=cpu_only ram_method=/proc/meminfo"
+    },
+    {
+      "id": "dependencies_chatterbox_runtime",
+      "category": "dependencies",
+      "status": "BLOCKED",
+      "evidence": "chatterbox-tts=None, torch=None, perth=False"
+    },
+    {
+      "id": "inference_engine_tts_inference",
+      "category": "real_inference",
+      "status": "BLOCKED",
+      "evidence": "Cannot execute real TTS inference. Missing prerequisites: chatterbox-tts, torch, local_weights_path (auto-download disabled)."
+    },
+    {
+      "id": "inference_engine_voice_conversion",
+      "category": "real_inference",
+      "status": "BLOCKED",
+      "evidence": "Voice Conversion requires explicit recorded consent (authorized_consent=True)."
+    },
+    {
+      "id": "inference_engine_watermark_support",
+      "category": "real_inference",
+      "status": "BLOCKED",
+      "evidence": "Model declares 'PerTh', but resemble-perth/perth is not installed in this environment."
+    },
+    {
+      "id": "live_upstream_api_poll",
+      "category": "update_intelligence",
+      "status": "BLOCKED",
+      "evidence": "Live Python urllib check not executed in offline validation suite; pass --online to discovery/monitor on demand."
+    },
+    {
+      "id": "automated_unit_tests",
+      "category": "multilingual_creator_audio_regressions",
+      "status": "PASS",
+      "evidence": "Ran 29 tests; failures=0, errors=0."
+    },
+    {
+      "id": "target_repo_integration",
+      "category": "compatibility",
+      "status": "BLOCKED",
+      "evidence": "No Chatterbox source repo attached to this workspace."
+    },
+    {
+      "id": "native_human_listening_ptbr_en_es",
+      "category": "audio_quality",
+      "status": "UNVERIFIED",
+      "evidence": "Requires real synthesized audio reviewed by native speakers."
+    },
+    {
+      "id": "model_catalog_loaded",
+      "category": "model_discovery",
+      "status": "PASS",
+      "evidence": "Loaded 12 catalog entries (catalog v3.2.0, snapshot 2026-12-27)."
+    }
+  ]
+}
