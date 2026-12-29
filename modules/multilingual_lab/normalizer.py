@@ -15,6 +15,8 @@ import unicodedata
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from . import ptbr_text
+
 ABBREVIATIONS = {
     "pt-BR": ("sr.", "sra.", "srs.", "sras.", "dr.", "dra.", "prof.", "profa.", "av.", "r.", "etc.", "pág.", "pag.", "vol.", "num.", "tel.", "cel.", "obs."),
     "es": ("sr.", "sra.", "dr.", "dra.", "prof.", "av.", "etc.", "pág.", "vol.", "núm.", "tel.", "ej."),
@@ -157,10 +159,12 @@ def chunk_text(text: str, language: str = "pt-BR", max_chars: int = 260) -> List
     return out
 
 
-def analyze_and_chunk(text: str, language: str = "pt-BR", max_chars: int = 260, lexicon_path: Optional[Path] = None) -> Dict[str, Any]:
+def analyze_and_chunk(text: str, language: str = "pt-BR", max_chars: int = 260, lexicon_path: Optional[Path] = None,
+                      expand_numbers: bool = True) -> Dict[str, Any]:
     cleaned = normalize_nfc(text)
     warnings = detect_phonetic_and_formatting_risks(cleaned, language=language)
     transformed, applied, lex_hash = apply_lexicon(cleaned, lexicon_path)
+    transformed = ptbr_text.normalize(transformed, enabled=expand_numbers and language.lower() == "pt-br")
     chunks = chunk_text(transformed, language=language, max_chars=max_chars)
     return {
         "language": language,
@@ -180,8 +184,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--text", required=True)
     parser.add_argument("--lexicon", type=Path, default=None)
     parser.add_argument("--max-chars", type=int, default=260)
+    parser.add_argument("--no-expand-numbers", action="store_true", help="Keep pt-BR numbers as written.")
     args = parser.parse_args(argv)
-    print(json.dumps(analyze_and_chunk(args.text, args.language, args.max_chars, args.lexicon), indent=2, ensure_ascii=False))
+    print(json.dumps(analyze_and_chunk(args.text, args.language, args.max_chars, args.lexicon,
+                                       not args.no_expand_numbers), indent=2, ensure_ascii=False))
     return 0
 
 

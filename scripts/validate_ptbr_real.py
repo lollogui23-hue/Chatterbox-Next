@@ -60,6 +60,15 @@ PTBR_CORPUS: List[Dict[str, str]] = [
 ]
 
 
+# Extra cases for the with/without normalization audio comparison.
+NORMALIZATION_CASES: List[Dict[str, str]] = [
+    {"id": "percent", "category": "numbers", "text": "A inflação subiu 4,5% e o desconto caiu para 10%."},
+    {"id": "decimal", "category": "numbers", "text": "A temperatura média foi de 23,8 graus."},
+    {"id": "ordinals_abbrev", "category": "numbers", "text": "O Dr. Silva mora no 3º andar, na Av. Paulista, nº 1500."},
+    {"id": "mixed", "category": "mixed", "text": "Comprei 2 passagens por R$ 350,00 cada, para o dia 15/03, às 8h45."},
+]
+
+
 def run_preflight() -> Dict[str, Any]:
     """Run non-destructive Multilingual Lab 2.0 preflight over the pt-BR corpus."""
     results = []

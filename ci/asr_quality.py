@@ -3,6 +3,9 @@ import json, re, sys, unicodedata
 from pathlib import Path
 from faster_whisper import WhisperModel
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from modules.multilingual_lab.ptbr_text import normalize
+
 
 def words(text):
     text = unicodedata.normalize("NFKC", text.lower())
@@ -26,9 +29,12 @@ for report in sorted(Path(sys.argv[1]).rglob("tts*.json")):
     for out in data["stages"]["inference"].get("outputs", []):
         segments, info = model.transcribe(str(report.parent / out["wav"]))
         heard = " ".join(s.text.strip() for s in segments)
-        results.append({"run": report.parent.name, "id": out["id"], "expected": out["text"], "heard": heard,
+        results.append({"run": report.parent.relative_to(sys.argv[1]).as_posix(), "seed": out["seed"], "id": out["id"], "expected": out["text"], "heard": heard,
                         "language": info.language, "language_probability": round(info.language_probability, 3),
-                        "wer": round(wer(words(out["text"]), words(heard)), 3)})
+                        "wer_raw": round(wer(words(out["text"]), words(heard)), 3),
+                        # Whisper writes numbers as digits, so also compare both sides in spoken form.
+                        "wer_spoken": round(wer(words(normalize(out["text"])), words(normalize(heard))), 3)
+                        if info.language == "pt" else None})
         print(json.dumps(results[-1], ensure_ascii=False), flush=True)
 assert results, "no audio to evaluate"
 Path("quality.json").write_text(json.dumps({"asr": "faster-whisper small", "human_listening_status": "UNVERIFIED",

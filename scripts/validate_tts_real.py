@@ -31,6 +31,7 @@ if str(SKILL_ROOT) not in sys.path:
     sys.path.insert(0, str(SKILL_ROOT))
 
 from modules.audio_quality import analyzer as audio_qa  # noqa: E402
+from modules.multilingual_lab import ptbr_text  # noqa: E402
 
 
 def _version(name: str):
@@ -69,6 +70,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=Path("tts_validation_out.wav"))
     parser.add_argument("--allow-download", action="store_true", help="Explicitly permit downloading model weights (~2 GB).")
     parser.add_argument("--corpus", action="store_true", help="Synthesize every pt-BR corpus case (ptbr mode).")
+    parser.add_argument("--no-normalize", action="store_true", help="ptbr mode: send numbers to the model as written.")
+    parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out-json", type=Path, default=None)
     args = parser.parse_args()
 
@@ -116,9 +119,9 @@ def main() -> int:
         device = "cuda" if torch.cuda.is_available() else ("mps" if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available() else "cpu")
 
     if args.corpus and args.mode == "ptbr":
-        from validate_ptbr_real import PTBR_CORPUS
+        from validate_ptbr_real import NORMALIZATION_CASES, PTBR_CORPUS
 
-        cases = [(c["id"], c["text"], args.output.with_name(f"{args.output.stem}_{c['id']}.wav")) for c in PTBR_CORPUS]
+        cases = [(c["id"], c["text"], args.output.with_name(f"{args.output.stem}_{c['id']}.wav")) for c in PTBR_CORPUS + NORMALIZATION_CASES]
     else:
         cases = [("single", args.text, args.output)]
 
@@ -135,16 +138,17 @@ def main() -> int:
         if args.mode in ("multilingual", "ptbr"):
             kwargs["language_id"] = "pt" if args.mode == "ptbr" else args.language_id
         for case_id, text, path in cases:
-            torch.manual_seed(0)
+            torch.manual_seed(args.seed)
+            spoken = ptbr_text.normalize(text, enabled=args.mode == "ptbr" and not args.no_normalize)
             t0 = time.perf_counter()
-            wav = model.generate(text, **kwargs)
+            wav = model.generate(spoken, **kwargs)
             gen_s = round(time.perf_counter() - t0, 3)
             path.parent.mkdir(parents=True, exist_ok=True)
             torchaudio.save(str(path), wav, model.sr, encoding="PCM_S", bits_per_sample=16)
             qa = audio_qa.analyze_wav(path, reference_text=text, generation_seconds=gen_s)
             if qa["peak_dbfs"] < -40:
                 raise RuntimeError(f"{case_id}: output is silent (peak {qa['peak_dbfs']} dBFS)")
-            outputs.append({"id": case_id, "text": text, "wav": path.name, "inference_seconds": gen_s, "audio_qa": qa})
+            outputs.append({"id": case_id, "text": text, "spoken_text": spoken, "seed": args.seed, "wav": path.name, "inference_seconds": gen_s, "audio_qa": qa})
     except Exception as exc:
         stages["inference"] = {"status": "FAIL", "reason": repr(exc), "completed": outputs}
         return finish("FAIL", 1, device=device)

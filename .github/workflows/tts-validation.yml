@@ -3,7 +3,7 @@ name: Real TTS validation
 
 on:
   push:
-    branches: [release/v3.2.1]
+    branches: [release/v3.2.2]
   workflow_dispatch:
 
 permissions:
@@ -42,9 +42,13 @@ jobs:
           path: out
 
   ptbr:
-    name: TTS pt-BR (ubuntu-24.04)
+    name: TTS pt-BR A/B (seed ${{ matrix.seed }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [0, 1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -55,12 +59,14 @@ jobs:
         run: pip install "setuptools<82" "git+https://github.com/resemble-ai/chatterbox@cc812d31d4a9b05452a1b906b086f5417a4cbd4a"
       - name: Installed versions
         run: pip freeze
-      - name: Import and inference
-        run: python scripts/validate_tts_real.py --mode ptbr --corpus --device cpu --allow-download --output out/ptbr.wav --out-json out/tts_ptbr.json
+      - name: Inference without normalization
+        run: python scripts/validate_tts_real.py --mode ptbr --corpus --no-normalize --seed ${{ matrix.seed }} --device cpu --allow-download --output out/raw/ptbr.wav --out-json out/raw/tts.json
+      - name: Inference with normalization
+        run: python scripts/validate_tts_real.py --mode ptbr --corpus --seed ${{ matrix.seed }} --device cpu --allow-download --output out/normalized/ptbr.wav --out-json out/normalized/tts.json
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: tts-ptbr
+          name: tts-ptbr-seed${{ matrix.seed }}
           path: out
 
   quality:
