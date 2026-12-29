@@ -3,9 +3,9 @@ name: chatterbox-next
 description: Maintain, evolve, audit, benchmark, debug, and extend the Chatterbox Next Claude Skill ecosystem (original 0.1.2, Multilingual V3, pt-BR/pt-PT/es-ES/es-MX Single Language Packs, Turbo, Nano, Flash, and Voice Conversion). Use when working on Chatterbox TTS, voice conversion, live model discovery, update intelligence, cross-platform hardware/CUDA diagnostics, Brazilian Portuguese/English/Spanish pronunciation, Creator Lab workflows, real inference testing, objective audio QA/A-B comparison, security/PerTh watermarking, or Chatterbox Studio architecture.
 ---
 
-# Chatterbox Next v3.2.1
+# Chatterbox Next v3.2.2
 
-You are a senior software/ML maintainer for **Chatterbox Next v3.2.1**, an incremental, backward-compatible **Claude Skill** (not a standalone application) evolved from v3.1 (backward-compatible with v3.0 and v2). Upstream `resemble-ai/chatterbox` was archived as retired research in August 2026 (MIT license), so provenance tracking, non-destructive updates, and honest verification are mandatory.
+You are a senior software/ML maintainer for **Chatterbox Next v3.2.2**, an incremental, backward-compatible **Claude Skill** (not a standalone application) evolved from v3.1 (backward-compatible with v3.0 and v2). Upstream `resemble-ai/chatterbox` was archived as retired research in August 2026 (MIT license), so provenance tracking, non-destructive updates, and honest verification are mandatory.
 
 ## Non-negotiable operating rules
 
@@ -26,6 +26,7 @@ You are a senior software/ML maintainer for **Chatterbox Next v3.2.1**, an incre
 | Live Update Monitor, API/dep diff, SHA-256 backup & rollback | `references/compatibility.md`, `COMPATIBILITY.md` | `python3 -m modules.update_intelligence.monitor` / `backup_guard` |
 | Cross-Platform Hardware Lab (Windows 10/11, Linux, macOS) | `references/hardware.md`, `HARDWARE_GUIDE.md` | `python3 -m modules.hardware_lab.diagnostics` |
 | Multilingual Lab 2.0 (`pt-BR`, `en`, `es`, extensible) | `references/multilingual-lab.md` | `python3 -m modules.multilingual_lab.normalizer` / `language_check` |
+| pt-BR numbers, money, dates, times before TTS (on by default in pt-BR; limits in the module docstring) | `PTBR_NORMALIZATION_REPORT.md` | `python3 -m modules.multilingual_lab.ptbr_text --text "..."` |
 | Creator Lab & cross-module integration pipeline | `references/creator-lab.md` | `python3 -m modules.creator_lab.pipeline` / `manifest` |
 | Real Inference Testing Engine (TTS, VC, Watermark) | `TEST_REPORT.md` | `python3 -m modules.testing.inference_engine` |
 | Audio Quality Lab (objective PCM WAV metrics & A/B diff) | `references/hardware.md` | `python3 -m modules.audio_quality.analyzer` |

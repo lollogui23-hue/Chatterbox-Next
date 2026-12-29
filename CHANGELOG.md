@@ -1,5 +1,13 @@
 # Changelog — Chatterbox Next
 
+## v3.2.2 (2026-12-29)
+
+- Novo `modules/multilingual_lab/ptbr_text.py`: moeda, horas, datas, decimais, porcentagens, cardinais, ordinais e abreviações em pt-BR, sem dependências.
+- `normalizer.analyze_and_chunk` aplica a normalização em `pt-BR` (desative com `expand_numbers=False` ou `--no-expand-numbers`); o campo `original` não muda.
+- `validate_tts_real.py`: normaliza no modo `ptbr` (`--no-normalize`, `--seed`); registra o texto falado.
+- Comparação de áudio com e sem normalização no CI. Ver `PTBR_NORMALIZATION_REPORT.md`.
+- Dependências do macOS Intel: sem alterações.
+
 ## v3.2.1 (2026-12-29)
 
 - Síntese real executada em Linux, Windows e macOS (ARM64 e Intel); pt-BR no Linux. Ver `TTS_VALIDATION_REPORT.md`.
