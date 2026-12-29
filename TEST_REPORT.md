@@ -1,5 +1,7 @@
 # Test Report — Chatterbox Next v3.2
 
+> **v3.2.1:** os status abaixo descrevem a v3.2. A execução real posterior está em [TTS_VALIDATION_REPORT.md](TTS_VALIDATION_REPORT.md).
+
 - **Executado em:** `2026-12-27T19:14:42Z`
 - **Baseline v3.1 (reexecutada nesta sessão):** `25/25` testes unitários `PASS` (`0.061s`).
 - **Ambiente real da VM:** Linux `x86_64`, Python `3.11.2`, perfil `cpu_only`, leitura de RAM via `/proc/meminfo`, sem GPU/CUDA, sem saída de rede no shell, sem `chatterbox-tts` / `torch` / `resemble-perth`.

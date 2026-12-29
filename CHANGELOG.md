@@ -1,5 +1,12 @@
 # Changelog — Chatterbox Next
 
+## v3.2.1 (2026-12-29)
+
+- Síntese real executada em Linux, Windows e macOS (ARM64 e Intel); pt-BR no Linux. Ver `TTS_VALIDATION_REPORT.md`.
+- Novo `scripts/install_chatterbox_intel_mac.py` (torch 2.2.2 no macOS Intel).
+- `scripts/validate_tts_real.py`: importa só o necessário ao modo (corrige 0.1.2), modo `ptbr`, etapas separadas no relatório, falha em áudio mudo.
+- `scripts/validate_watermark_perth.py` mostra o erro real de importação.
+
 ## v3.2.0 (2026-12-27)
 
 ### Adicionado

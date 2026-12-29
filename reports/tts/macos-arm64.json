@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "mode": "original",
+  "stages": {
+    "import": {
+      "status": "PASS",
+      "torch": "2.6.0",
+      "torchaudio": "2.6.0",
+      "packages": {
+        "chatterbox-tts": "0.1.2",
+        "numpy": "2.4.6",
+        "librosa": "0.11.0",
+        "numba": "0.68.1",
+        "transformers": "4.46.3"
+      }
+    },
+    "inference": {
+      "status": "PASS",
+      "device": "cpu",
+      "load_seconds": 73.156,
+      "sample_rate": 24000,
+      "outputs": [
+        {
+          "id": "single",
+          "text": "Hello, this is a real speech synthesis test.",
+          "wav": "tts.wav",
+          "inference_seconds": 45.037,
+          "audio_qa": {
+            "path": "tts.wav",
+            "sample_rate": 24000,
+            "channels": 1,
+            "bit_depth": 16,
+            "duration_seconds": 2.4,
+            "peak_amplitude": 0.85358,
+            "peak_dbfs": -1.38,
+            "rms_dbfs": -18.23,
+            "crest_factor_db": 16.85,
+            "dc_offset": -0.00016,
+            "clipped_samples": 0,
+            "clipped_percent": 0.0,
+            "silence_ratio": 0.117,
+            "leading_silence_ms": 40.0,
+            "trailing_silence_ms": 140.0,
+            "chars_per_second": 18.33,
+            "generation_seconds": 45.037,
+            "rtf": 18.765,
+            "flags": [],
+            "subjective_score_note": "Objective signal metrics only. Pair with blind native human listening for clarity/naturalness."
+          }
+        }
+      ]
+    },
+    "quality": {
+      "human_listening_status": "UNVERIFIED"
+    }
+  },
+  "human_listening_status": "UNVERIFIED",
+  "device": "cpu",
+  "run": "https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/52517610594"
+}

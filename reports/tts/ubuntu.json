@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "mode": "original",
+  "stages": {
+    "import": {
+      "status": "PASS",
+      "torch": "2.6.0+cu124",
+      "torchaudio": "2.6.0+cu124",
+      "packages": {
+        "chatterbox-tts": "0.1.2",
+        "numpy": "2.4.6",
+        "librosa": "0.11.0",
+        "numba": "0.68.1",
+        "transformers": "4.46.3"
+      }
+    },
+    "inference": {
+      "status": "PASS",
+      "device": "cpu",
+      "load_seconds": 31.108,
+      "sample_rate": 24000,
+      "outputs": [
+        {
+          "id": "single",
+          "text": "Hello, this is a real speech synthesis test.",
+          "wav": "tts.wav",
+          "inference_seconds": 35.037,
+          "audio_qa": {
+            "path": "tts.wav",
+            "sample_rate": 24000,
+            "channels": 1,
+            "bit_depth": 16,
+            "duration_seconds": 2.48,
+            "peak_amplitude": 1.0,
+            "peak_dbfs": 0.0,
+            "rms_dbfs": -18.56,
+            "crest_factor_db": 18.56,
+            "dc_offset": -0.000152,
+            "clipped_samples": 1,
+            "clipped_percent": 0.0017,
+            "silence_ratio": 0.169,
+            "leading_silence_ms": 20.0,
+            "trailing_silence_ms": 160.0,
+            "chars_per_second": 17.74,
+            "generation_seconds": 35.037,
+            "rtf": 14.128,
+            "flags": [
+              "clipping_detected"
+            ],
+            "subjective_score_note": "Objective signal metrics only. Pair with blind native human listening for clarity/naturalness."
+          }
+        }
+      ]
+    },
+    "quality": {
+      "human_listening_status": "UNVERIFIED"
+    }
+  },
+  "human_listening_status": "UNVERIFIED",
+  "device": "cpu",
+  "run": "https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/52517610594"
+}

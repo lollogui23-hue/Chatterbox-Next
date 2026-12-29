@@ -1,5 +1,7 @@
 # Inference Report — Chatterbox Next v3.2
 
+> **v3.2.1:** os status abaixo descrevem a v3.2. A execução real posterior está em [TTS_VALIDATION_REPORT.md](TTS_VALIDATION_REPORT.md).
+
 - **Data:** `2026-12-27`
 - **Ambiente:** Linux `x86_64`, Python `3.11.2`, `cpu_only`, sem `torch`, sem `chatterbox-tts`, sem internet no shell e sem pesos locais.
 

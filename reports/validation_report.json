@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-27T19:14:42.461414+00:00",
-  "skill_version": "3.2.0",
+  "generated_at_utc": "2026-12-29T12:29:12.293153+00:00",
+  "skill_version": "3.2.1",
   "summary_counts": {
     "PASS": 4,
     "FAIL": 0,
@@ -19,7 +19,7 @@
       "id": "environment_hardware_probe",
       "category": "installation_and_env",
       "status": "PASS",
-      "evidence": "OS=Linux Python=3.11.2 profile=cpu_only ram_method=/proc/meminfo"
+      "evidence": "OS=Linux Python=3.13.18 profile=cpu_only ram_method=/proc/meminfo"
     },
     {
       "id": "dependencies_chatterbox_runtime",

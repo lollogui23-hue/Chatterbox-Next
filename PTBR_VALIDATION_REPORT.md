@@ -1,5 +1,7 @@
 # PT-BR Validation Report — Chatterbox Next v3.2
 
+> **v3.2.1:** os status abaixo descrevem a v3.2. A execução real posterior está em [TTS_VALIDATION_REPORT.md](TTS_VALIDATION_REPORT.md).
+
 - **Data:** `2026-12-27`
 - **Modelo oficial identificado:** `ResembleAI/Chatterbox-Multilingual-pt-br` (`language_id="pt"`, locale `pt-BR`)
 - **Metadata verificada (Hugging Face):**
