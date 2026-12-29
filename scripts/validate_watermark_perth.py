@@ -58,7 +58,7 @@ def check_perth_runtime() -> Dict[str, Any]:
             "evidence": (
                 "PerthImplicitWatermarker is callable."
                 if callable_ok
-                else "PerthImplicitWatermarker is None/not callable (likely setuptools>=82 pkg_resources bug)."
+                else f"PerthImplicitWatermarker is None/not callable: {_import_error()}"
             ),
         }
     except Exception as exc:
@@ -70,6 +70,15 @@ def check_perth_runtime() -> Dict[str, Any]:
             "warning": warning,
             "evidence": f"Importing perth raised: {exc}",
         }
+
+
+def _import_error() -> str:
+    """perth swallows the ImportError; re-import the submodule to surface it."""
+    try:
+        import perth.perth_net.perth_net_implicit.perth_watermarker  # type: ignore  # noqa: F401
+    except Exception as exc:
+        return repr(exc)
+    return "cause unknown"
 
 
 if __name__ == "__main__":

@@ -1,0 +1,85 @@
+---
+name: Real TTS validation
+
+on:
+  push:
+    branches: [release/v3.2.1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  english:
+    name: TTS 0.1.2 (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Installation
+        if: matrix.os != 'macos-15-intel'
+        run: pip install "setuptools<82" chatterbox-tts==0.1.2
+      - name: Installation (Intel macOS)
+        if: matrix.os == 'macos-15-intel'
+        run: python scripts/install_chatterbox_intel_mac.py
+      - name: Installed versions
+        run: |
+          pip check || echo "pip check reported conflicts (expected for the Intel torch override)"
+          pip freeze
+      - name: Import and inference
+        run: python scripts/validate_tts_real.py --mode original --device cpu --allow-download --text "Hello, this is a real speech synthesis test." --output out/tts.wav --out-json out/tts.json
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tts-${{ matrix.os }}
+          path: out
+
+  ptbr:
+    name: TTS pt-BR (ubuntu-24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      # PyPI 0.1.7 cannot select a T3 file, so the upstream source is pinned by commit.
+      - name: Installation
+        run: pip install "setuptools<82" "git+https://github.com/resemble-ai/chatterbox@cc812d31d4a9b05452a1b906b086f5417a4cbd4a"
+      - name: Installed versions
+        run: pip freeze
+      - name: Import and inference
+        run: python scripts/validate_tts_real.py --mode ptbr --corpus --device cpu --allow-download --output out/ptbr.wav --out-json out/tts_ptbr.json
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tts-ptbr
+          path: out
+
+  quality:
+    name: Automatic quality evaluation
+    needs: [english, ptbr]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v7
+        with:
+          path: audio
+      - run: pip install faster-whisper
+      - run: python ci/asr_quality.py audio
+      - uses: actions/upload-artifact@v7
+        with:
+          name: quality
+          path: quality.json
