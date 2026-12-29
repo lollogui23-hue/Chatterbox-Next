@@ -27,7 +27,7 @@ ORD_HUNDREDS = ("_ centésimo ducentésimo trecentésimo quadringentésimo quing
 FEMININE = set("parcela parcelas hora horas vez vezes pessoa pessoas casa casas semana semanas página "
                "páginas vaga vagas unidade unidades loja lojas sala salas peça peças mulher mulheres "
                "criança crianças noite noites tarde tardes manhã manhãs equipe equipes fase fases parte "
-               "partes chave chaves ponte pontes mensagem mensagens viagem viagens imagem imagens "
+               "partes chave chaves ponte pontes mensagem mensagens viagem viagens passagem passagens imagem imagens "
                "xícara xícaras colher colheres mão mãos foto fotos moto motos".split())
 MASCULINE = set("dia dias mês meses real reais problema problemas mapa mapas programa programas sistema "
                 "sistemas idioma idiomas clima tema temas livro livros ano anos minuto minutos segundo "

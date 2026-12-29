@@ -28,6 +28,7 @@ CASES = {
     "em 3 parcelas, 2 dias e 201 páginas": "em três parcelas, dois dias e duzentas e uma páginas",
     "2 mil pessoas e 2 mil reais": "duas mil pessoas e dois mil reais",
     "Há 1.234 itens e 1.000.000 de votos": "Há mil duzentos e trinta e quatro itens e um milhão de votos",
+    "2 passagens": "duas passagens",
     "22 mãos e 11 páginas": "vinte e duas mãos e onze páginas",
     "Em 1990 havia muitos": "Em mil novecentos e noventa havia muitos",
     "Dr. João e Dra. Ana, Av. Brasil, nº 100": "Doutor João e Doutora Ana, Avenida Brasil, número cem",
