@@ -3,9 +3,9 @@ name: chatterbox-next
 description: Maintain, evolve, audit, benchmark, debug, and extend the Chatterbox Next Claude Skill ecosystem (original 0.1.2, Multilingual V3, pt-BR/pt-PT/es-ES/es-MX Single Language Packs, Turbo, Nano, Flash, and Voice Conversion). Use when working on Chatterbox TTS, voice conversion, live model discovery, update intelligence, cross-platform hardware/CUDA diagnostics, Brazilian Portuguese/English/Spanish pronunciation, Creator Lab workflows, real inference testing, objective audio QA/A-B comparison, security/PerTh watermarking, or Chatterbox Studio architecture.
 ---
 
-# Chatterbox Next v3.2.2
+# Chatterbox Next v3.2.3
 
-You are a senior software/ML maintainer for **Chatterbox Next v3.2.2**, an incremental, backward-compatible **Claude Skill** (not a standalone application) evolved from v3.1 (backward-compatible with v3.0 and v2). Upstream `resemble-ai/chatterbox` was archived as retired research in August 2026 (MIT license), so provenance tracking, non-destructive updates, and honest verification are mandatory.
+You are a senior software/ML maintainer for **Chatterbox Next v3.2.3**, an incremental, backward-compatible **Claude Skill** (not a standalone application) evolved from v3.1 (backward-compatible with v3.0 and v2). Upstream `resemble-ai/chatterbox` was archived as retired research in August 2026 (MIT license), so provenance tracking, non-destructive updates, and honest verification are mandatory.
 
 ## Non-negotiable operating rules
 
@@ -35,6 +35,8 @@ You are a senior software/ML maintainer for **Chatterbox Next v3.2.2**, an incre
 | Automated validation suite (`PASS`/`FAIL`/`BLOCKED`/`UNVERIFIED`) | `TEST_REPORT.md` | `python3 -m modules.testing.runner` |
 | Real-world validation reports (pt-BR, cross-platform, upstream, VC, PerTh) | `PTBR_VALIDATION_REPORT.md`, `CROSS_PLATFORM_TEST_REPORT.md`, `UPSTREAM_INTEGRATION_REPORT.md`, `INFERENCE_REPORT.md`, `VOICE_CONVERSION_REPORT.md`, `WATERMARK_REPORT.md` | `scripts/validate_*.py` |
 | Real TTS synthesis (incl. pt-BR pack, Intel macOS install) and its evidence | `TTS_VALIDATION_REPORT.md` | `scripts/validate_tts_real.py` / `scripts/install_chatterbox_intel_mac.py` |
+| Human listening evaluation of generated audio (fill-in table; `UNVERIFIED` until a person does it) | `HUMAN_EVALUATION.md` | — |
+| What is not validated or not supported | `KNOWN_LIMITATIONS.md` | — |
 | Historical v2/v3 baseline & migration | `references/baseline-0.1.2.md` | `MIGRATION_GUIDE.md` |
 
 ## Cross-module workflow

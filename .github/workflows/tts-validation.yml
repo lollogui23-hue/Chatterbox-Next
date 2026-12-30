@@ -3,7 +3,7 @@ name: Real TTS validation
 
 on:
   push:
-    branches: [release/v3.2.2]
+    branches: [release/v3.2.3]
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-latest, macos-latest, macos-15-intel]
+        os: [ubuntu-24.04, windows-latest, macos-latest, macos-15, macos-15-intel]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -31,6 +31,7 @@ jobs:
         run: python scripts/install_chatterbox_intel_mac.py
       - name: Installed versions
         run: |
+          python -c "import platform,sys; print(platform.machine(), sys.version)"
           pip check || echo "pip check reported conflicts (expected for the Intel torch override)"
           pip freeze
       - name: Import and inference
@@ -48,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seed: [0, 1, 2]
+        seed: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -69,12 +70,35 @@ jobs:
           name: tts-ptbr-seed${{ matrix.seed }}
           path: out
 
+  greeting:
+    name: Greeting probe (${{ matrix.model }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [ptbr, multilingual]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Installation
+        run: pip install "setuptools<82" "git+https://github.com/resemble-ai/chatterbox@cc812d31d4a9b05452a1b906b086f5417a4cbd4a"
+      - run: pip freeze
+      - run: python ci/greeting_probe.py --model ${{ matrix.model }} --out out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: greeting-${{ matrix.model }}
+          path: out
+
   quality:
     name: Automatic quality evaluation
-    needs: [english, ptbr]
+    needs: [english, ptbr, greeting]
     if: always()
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

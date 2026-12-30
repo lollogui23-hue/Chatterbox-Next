@@ -2,7 +2,7 @@ name: Cross-platform tests
 
 on:
   push:
-    branches: [main, master, release/v3.2.2]
+    branches: [main, master, release/v3.2.3]
   pull_request:
     branches: [main, master]
   workflow_dispatch:
@@ -32,6 +32,9 @@ jobs:
             python-version: '3.9'
           - os: macos-15-intel
             python-version: '3.13'
+          # Segundo rótulo arm64: macos-latest ficou sem runner na v3.2.2.
+          - os: macos-15
+            python-version: '3.9'
 
     steps:
       - name: Checkout
@@ -43,7 +46,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Show environment
-        run: python -c "import platform,sys; print(platform.platform()); print(sys.version)"
+        run: python -c "import platform,sys; print(platform.platform()); print(platform.machine()); print(sys.version)"
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v

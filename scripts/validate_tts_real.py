@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import platform
 import shutil
 import sys
 import tempfile
@@ -89,7 +90,9 @@ def main() -> int:
 
     def finish(status: str, code: int, **extra: Any) -> int:
         report = {"status": status, "mode": args.mode, "stages": stages,
-                  "human_listening_status": "UNVERIFIED", **extra}
+                  "human_listening_status": "UNVERIFIED",
+                  "environment": {"system": platform.system(), "machine": platform.machine(),
+                                  "python": platform.python_version()}, **extra}
         text = json.dumps(report, indent=2, ensure_ascii=False)
         if args.out_json:
             args.out_json.parent.mkdir(parents=True, exist_ok=True)

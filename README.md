@@ -1,8 +1,8 @@
-# Chatterbox Next v3.2.2
+# Chatterbox Next v3.2.3
 
 Chatterbox Next é uma Claude Skill avançada para explorar, testar e gerenciar recursos de síntese de voz da Chatterbox. Inclui laboratórios de áudio, testes de inferência, descoberta de modelos, diagnóstico de hardware e monitoramento de atualizações, com foco em qualidade e compatibilidade multiplataforma.
 
-**Chatterbox Next v3.2.2** é uma **Claude Skill** modular, auditável e compatível com versões anteriores (não é um aplicativo standalone) para descobrir, comparar, monitorar atualizações, diagnosticar hardware multiplataforma, testar inferência real e analisar qualidade de áudio no ecossistema **Chatterbox**.
+**Chatterbox Next v3.2.3** é uma **Claude Skill** modular, auditável e compatível com versões anteriores (não é um aplicativo standalone) para descobrir, comparar, monitorar atualizações, diagnosticar hardware multiplataforma, testar inferência real e analisar qualidade de áudio no ecossistema **Chatterbox**.
 
 > **Aviso de escopo e segurança:** nenhum peso de modelo nem gravação vocal privada acompanha este pacote. Todos os módulos em `modules/` usam **apenas biblioteca padrão do Python 3.9+** (sem dependências externas obrigatórias).
 
@@ -13,7 +13,7 @@ Chatterbox Next é uma Claude Skill avançada para explorar, testar e gerenciar 
 - Pessoal: `~/.claude/skills/chatterbox-next/`
 
 ### Claude.ai
-Envie `Chatterbox-Next-v3.2.2.zip` na área de Skills (quando suportado pelo plano/workspace). Veja [references/claude-skills-env.md](references/claude-skills-env.md) para diferenças de execução entre `Claude.ai` e `Claude Code`.
+Envie `Chatterbox-Next-v3.2.3.zip` na área de Skills (quando suportado pelo plano/workspace). Veja [references/claude-skills-env.md](references/claude-skills-env.md) para diferenças de execução entre `Claude.ai` e `Claude Code`.
 
 ### Antigravity (ambiente de desenvolvimento/empacotamento)
 - Workspace: `.agents/skills/chatterbox-next/`
@@ -35,7 +35,7 @@ O modo `ptbr` e os resultados por sistema estão em [TTS_VALIDATION_REPORT.md](T
 python3 -m modules.multilingual_lab.ptbr_text --text "R$ 1.234,56 às 14h30"
 ```
 
-Ligada por padrão em `pt-BR` no Multilingual Lab e no modo `ptbr` da síntese. O texto original não é alterado. Casos ambíguos ficam como escritos (gênero desconhecido após 1, 2 ou centenas; telefones; códigos; decimais com ponto; `dd/mm` sem "dia"). Ver [PTBR_NORMALIZATION_REPORT.md](PTBR_NORMALIZATION_REPORT.md).
+Ligada por padrão em `pt-BR` no Multilingual Lab e no modo `ptbr` da síntese. O texto original não é alterado. Casos ambíguos ficam como escritos (gênero desconhecido após 1, 2 ou centenas; telefones; códigos, ramais, protocolos, CEP e versões rotulados; decimais com ponto; `dd/mm` sem "dia"). Ver [PTBR_NORMALIZATION_REPORT.md](PTBR_NORMALIZATION_REPORT.md).
 
 ## Comandos rápidos (offline por padrão)
 
@@ -70,7 +70,8 @@ python3 -m modules.testing.runner --out reports/validation_report.json
 ```
 
 ## Documentação
-- [CHANGELOG.md](CHANGELOG.md) — evolução v2.0 → v3.0 → v3.1 → v3.2.
+- [CHANGELOG.md](CHANGELOG.md) — evolução da v2.0 à v3.2.3.
+- [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) · [UPGRADE.md](UPGRADE.md) · [HUMAN_EVALUATION.md](HUMAN_EVALUATION.md) · [RELEASE_REPORT_v3.2.3.md](RELEASE_REPORT_v3.2.3.md)
 - [COMPATIBILITY.md](COMPATIBILITY.md) — matriz de compatibilidade de modelos e ambientes Claude.
 - [MODEL_CATALOG.md](MODEL_CATALOG.md) — catálogo estruturado com proveniência e confiança.
 - [HARDWARE_GUIDE.md](HARDWARE_GUIDE.md) — guia multiplataforma (Windows, Linux, macOS).

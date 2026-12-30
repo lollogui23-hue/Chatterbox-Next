@@ -44,6 +44,8 @@ INT = r"(?:\d{1,3}(?:\.\d{3})+|\d+)"
 # Not glued to letters, other digits, or separators used by codes, phones, fractions and versions.
 LEFT = r"(?<![\w.,/:\-−$+])(?<!\d )(?<![$€£] )"
 RIGHT = r"(?![\wºª°]|[.,/:\-−]\d|-\w|\)? \d)"
+# A number right after one of these labels is an identifier, not a quantity.
+ID_LABEL = re.compile(r"\b(?:telefone|ligue|ramal|código|protocolo|senha|cpf|cnpj|cep|rg|versão)(?: número)?:? $", re.IGNORECASE)
 
 
 def cardinal(n: int, feminine: bool = False) -> str:
@@ -152,6 +154,8 @@ def _gender(word: str) -> Optional[bool]:
 
 def _bare_integer(m: "re.Match[str]") -> str:
     raw, mil, noun = m.group(1), m.group(2) or "", m.group(3)
+    if ID_LABEL.search(m.string[:m.start()]):
+        return m.group()
     digits = raw.replace(".", "")
     # Leading zeros, ungrouped 7+ digits and 4+ groups look like identifiers, phones or IPs.
     if (len(digits) > 1 and digits[0] == "0") or ("." not in raw and len(digits) > 6) or raw.count(".") > 2:
@@ -191,6 +195,9 @@ def normalize(text: str, enabled: bool = True) -> str:
                  lambda m: _time(int(m.group(1)), int(m.group(2) or 0)), out)
     out = re.sub(r"\b([Àà]s|[Dd]as|[Aa]té as) ([01]?\d|2[0-3]):([0-5]\d)(?![\d:])",
                  lambda m: f"{m.group(1)} {_time(int(m.group(2)), int(m.group(3)))}", out)
+    # Without "às", only a zero-padded hour is unambiguously a clock time (not a verse or ratio).
+    out = re.sub(r"(?<![\w.,:/\-])(0\d):([0-5]\d)(?![\w]|[:.,/\-]\d)",
+                 lambda m: _time(int(m.group(1)), int(m.group(2))), out)
     out = re.sub(rf"{LEFT}({INT})(?:,(\d+))?\s?%(?![-−–]\d)",
                  lambda m: m.group() if _too_big(m.group(1)) else _decimal(m.group(1), m.group(2)) + " por cento", out)
     out = re.sub(r"(?<![\w.,])([1-9]\d{0,2})\.?([ºª])(?!\w)",

@@ -66,6 +66,9 @@ NORMALIZATION_CASES: List[Dict[str, str]] = [
     {"id": "decimal", "category": "numbers", "text": "A temperatura média foi de 23,8 graus."},
     {"id": "ordinals_abbrev", "category": "numbers", "text": "O Dr. Silva mora no 3º andar, na Av. Paulista, nº 1500."},
     {"id": "mixed", "category": "mixed", "text": "Comprei 2 passagens por R$ 350,00 cada, para o dia 15/03, às 8h45."},
+    {"id": "money_edges", "category": "numbers", "text": "A taxa é de R$ 1,00 e o prêmio chega a R$ 1.000.000,00."},
+    {"id": "clock", "category": "dates", "text": "O ônibus sai 08:05 da rodoviária."},
+    {"id": "gender", "category": "numbers", "text": "Ele comprou 2 livros e vendeu 2 casas."},
 ]
 
 
