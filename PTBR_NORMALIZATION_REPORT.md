@@ -1,10 +1,70 @@
-# Normalização pt-BR: comparação de áudio — Chatterbox Next v3.2.2
+# Normalização pt-BR — Chatterbox Next v3.2.3
+
+Data: 2026-12-30 (horário de Brasília) · Commit `2d2c7c2` · [52875932785](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/52875932785) · pacote pt-BR, CPU, Linux · 14 frases, 5 sementes, com e sem normalização (70 pares). Transcrições: `reports/ptbr_asr_v3_2_3.json`.
+
+Legenda: **APROVADO** (testado e aprovado) · **REPROVADO** (testado e reprovado) · **BLOQUEADO** (infraestrutura) · **NÃO TESTADO** · **HISTÓRICO** (resultado de versão anterior).
+
+## Mudanças nas regras
+
+- `08:05` (hora com zero à esquerda) passa a ser lido como horário sem precisar de "às".
+- Número logo após telefone, ligue, ramal, código, protocolo, senha, CPF, CNPJ, CEP, RG ou versão fica como escrito.
+- Casos de teste para os valores em reais, horários, porcentagem, gênero, versões, telefones e homógrafos: APROVADO (testes de texto, não de áudio).
+
+## A/B: método
+
+- Mesmo modelo, semente, máquina e frases nos dois lados.
+- Transcrição: faster-whisper `small`, idioma fixado em português, sem restrição de tokens.
+- Referências escritas à mão (`ci/ptbr_references.json`), não geradas pelo normalizador. Cada trecho aceita a forma escrita no texto de origem e as leituras faladas, por extenso ou em dígitos; a mesma lista vale para os dois lados.
+- Menor WER e CER entre as leituras aceitas, após minúsculas, remoção de pontuação e `catorze`→`quatorze`, `dr`→`doutor`, `av`→`avenida`.
+
+## A/B: resultados (menor é melhor)
+
+| Conjunto | Pares | WER sem | WER com | CER sem | CER com |
+|---|---|---|---|---|---|
+| 9 frases que a normalização altera | 45 | 0,215 | 0,027 | 0,111 | 0,013 |
+| 5 frases que ela não altera (controle) | 25 | 0,123 | 0,123 | 0,090 | 0,090 |
+| Todas | 70 | 0,182 | 0,062 | 0,104 | 0,041 |
+
+O controle deu resultado idêntico nos dois lados, como deve ser para o mesmo texto e semente. Nas frases alteradas, o WER melhorou em 34 pares, piorou em 2 e empatou nos demais.
+
+| Frase | WER sem | WER com |
+|---|---|---|
+| `08:05` | 0,56 | 0,04 |
+| R$ 1,00 e R$ 1.000.000,00 | 0,33 | 0,04 |
+| ordinais e abreviações | 0,31 | 0,07 |
+| data e hora | 0,23 | 0,04 |
+| misto | 0,22 | 0,01 |
+| 2 livros, 2 casas | 0,13 | 0,00 |
+| R$ 1.234,56 | 0,09 | 0,05 |
+| porcentagem | 0,06 | 0,00 |
+| decimal | 0,03 | 0,00 |
+
+Pioras: semente 3, `numbers_currency` (a transcrição trocou "R$1.234,56" por "1.234,56 reais", mesmo valor) e `money_edges` (um erro de palavra em "prêmio").
+
+## Limitações da métrica
+
+- A métrica foi **revista depois de ver a 1ª rodada**. Nela eu proibi o reconhecedor de escrever dígitos; isso gerou lixo em datas e valores ("Rp. Rp. Rp.") mesmo quando a transcrição livre saía correta. Aquela rodada deu WER 0,262 → 0,090 e foi descartada como métrica principal. A direção é a mesma.
+- O Whisper reformata o que ouve (escreve "R$1.234,56"); ele pode esconder ou criar erros de pronúncia.
+- As referências foram escritas pelo Claude, que também escreveu o normalizador, e não foram revisadas por uma pessoa.
+- A métrica antiga (`wer_spoken`, que passa pelo próprio normalizador) deu 0,19 → 0,02 em 66 pares. É mantida só para comparação com a v3.2.2 e favorece a versão normalizada.
+
+## Avaliação humana
+
+**NÃO TESTADO (`UNVERIFIED`).** Sotaque, naturalidade e homógrafos não estão aprovados. Procedimento em `HUMAN_EVALUATION.md`.
+
+---
+
+# Resultado histórico — v3.2.2 (2026-12-29)
+
+Mantido como foi publicado; não descreve o estado atual.
+
+## Normalização pt-BR: comparação de áudio — Chatterbox Next v3.2.2
 
 Data: 2026-12-29 · Commit `006e8e5` · [Execução](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/52522137918) · pacote pt-BR, CPU, Ubuntu · 11 frases, 3 sementes, com e sem normalização.
 
 Transcrições completas: `reports/ptbr_normalization_ab.json`. WAVs: artefatos `tts-ptbr-seed*` da execução.
 
-## Avaliação automática (Whisper `small`)
+### Avaliação automática (Whisper `small`)
 
 WER "falado" compara o texto pedido e a transcrição depois de passar os dois pelo normalizador, porque o Whisper escreve números em algarismos. Como essa métrica usa o próprio código avaliado, leia também as transcrições.
 
@@ -30,20 +90,20 @@ Exemplos, semente 0:
 | 14h30 | "14-inia" | "14 horas e 30 minutos" |
 | 3º andar | "Três-Mandar" | "terceiro andar" |
 
-## Falhas que a normalização não resolve
+### Falhas que a normalização não resolve
 
 - "Olá, tudo bem?" saiu ininteligível nas sementes 1 e 2 ("Hola to the bang"), com e sem normalização. O Whisper detectou inglês, e essas amostras ficaram fora da média.
 - Em ordinais e abreviações ainda há erros em "mora no terceiro andar" (sementes 0 e 1).
 
-## Avaliação humana
+### Avaliação humana
 
 **UNVERIFIED.** Ninguém ouviu os áudios. Sotaque, naturalidade e a pronúncia dos homógrafos não estão aprovados; a transcrição não distingue "sede" /é/ de "sede" /ê/.
 
-## Limites das regras
+### Limites das regras
 
 Ficam como escritos: números seguidos de substantivo de gênero desconhecido quando há concordância (1, 2, centenas), telefones, códigos, decimais com ponto, `dd/mm` sem "dia", datas com ano de 2 dígitos, moedas estrangeiras e unidades (km, kg, °C). Não há normalização para pt-PT.
 
-## Regressão (commit `006e8e5`)
+### Regressão (commit `006e8e5`)
 
 - 33 testes unitários passaram em Linux, Windows, macOS Intel (Python 3.9 e 3.13) e macOS ARM64 com Python 3.13.
 - Síntese em inglês com `chatterbox-tts` 0.1.2 passou em Ubuntu, Windows e macOS Intel.

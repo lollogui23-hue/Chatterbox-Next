@@ -1,5 +1,15 @@
 # Changelog — Chatterbox Next
 
+## v3.2.3 (2026-12-30)
+
+- `ptbr_text.py`: `08:05` isolado é lido como horário; números após rótulos de identificador ficam como escritos.
+- Métrica A/B nova (`wer_ref`/`cer_ref`) com referências independentes em `ci/ptbr_references.json`.
+- `ci/greeting_probe.py`: investigação da saudação. Sem correção; segue como limitação.
+- Corpus com três casos novos; relatório de TTS registra sistema, arquitetura e Python.
+- CI: segundo runner ARM64 (`macos-15`), síntese Python 3.9 no ARM64, 5 sementes.
+- Novos documentos: `HUMAN_EVALUATION.md`, `KNOWN_LIMITATIONS.md`, `UPGRADE.md`, `RELEASE_REPORT_v3.2.3.md`. Relatórios antigos mantidos como histórico.
+- Testes: 33 → 38. Dependências: sem alterações.
+
 ## v3.2.2 (2026-12-29)
 
 - Novo `modules/multilingual_lab/ptbr_text.py`: moeda, horas, datas, decimais, porcentagens, cardinais, ordinais e abreviações em pt-BR, sem dependências.

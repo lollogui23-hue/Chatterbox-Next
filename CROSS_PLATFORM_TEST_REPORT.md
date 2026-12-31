@@ -1,11 +1,66 @@
-# Cross-Platform Test Report — Chatterbox Next v3.2
+# Cross-Platform Test Report — Chatterbox Next v3.2.3
+
+Data: 2026-12-30 (horário de Brasília) · CPU em todos os casos · Cada célula vem de um job da própria plataforma.
+
+Legenda: **APROVADO** (testado e aprovado) · **REPROVADO** (testado e reprovado) · **BLOQUEADO** (infraestrutura) · **NÃO TESTADO** · **HISTÓRICO** (resultado de versão anterior).
+
+## Matriz (commit `2d2c7c2`: [52875932864](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/52875932864), [52875932781](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/52875932781), [52875932785](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/52875932785))
+
+| Plataforma | Python | Testes (38) | Instalação do 0.1.2 | Importação | Inferência real (inglês) |
+|---|---|---|---|---|---|
+| Linux x86_64 | 3.9 | APROVADO | APROVADO | APROVADO | APROVADO |
+| Linux x86_64 | 3.11 | NÃO TESTADO | APROVADO | APROVADO | APROVADO |
+| Linux x86_64 | 3.13 | APROVADO | NÃO TESTADO | NÃO TESTADO | NÃO TESTADO |
+| Windows x64 | 3.9 | APROVADO | APROVADO | APROVADO | NÃO TESTADO |
+| Windows x64 | 3.11 | NÃO TESTADO | APROVADO | APROVADO | APROVADO |
+| Windows x64 | 3.13 | APROVADO | NÃO TESTADO | NÃO TESTADO | NÃO TESTADO |
+| macOS ARM64 | 3.9 (`macos-latest` e `macos-15`) | APROVADO | APROVADO | APROVADO | APROVADO (`b34d452`) |
+| macOS ARM64 | 3.11 (`macos-latest` e `macos-15`) | NÃO TESTADO | APROVADO | APROVADO | APROVADO |
+| macOS ARM64 | 3.13 (`macos-latest`) | APROVADO | NÃO TESTADO | NÃO TESTADO | NÃO TESTADO |
+| macOS Intel | 3.9 | APROVADO | REPROVADO (sem `torch` 2.6.0) | BLOQUEADO por dependência | NÃO TESTADO |
+| macOS Intel | 3.11 | NÃO TESTADO | Experimental: instala com conflito | APROVADO | APROVADO (experimental) |
+| macOS Intel | 3.13 | APROVADO | NÃO TESTADO | NÃO TESTADO | NÃO TESTADO |
+
+A inferência ARM64 com Python 3.9 vem da execução [52883967969](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/52883967969) (commit `b34d452`, que só mudou `ci/validate_py39.py`), aprovada nos cinco runners. Os workflows de testes e TTS disparados por esse commit foram cancelados por mim, para não repetir o que não mudou.
+
+pt-BR (pacote específico): só Linux x86_64, Python 3.11. GPU (CUDA/MPS): NÃO TESTADO em todas.
+
+## macOS Intel
+
+Configuração experimental, **sem suporte oficial**: `scripts/install_chatterbox_intel_mac.py`, com `torch`/`torchaudio` 2.2.2 e NumPy 1.26.4 (nenhuma dependência mudou nesta versão).
+
+`pip check` no job de síntese:
+
+```
+chatterbox-tts 0.1.2 has requirement torch==2.6.0, but you have torch 2.2.2.
+chatterbox-tts 0.1.2 has requirement torchaudio==2.6.0, but you have torchaudio 2.2.2.
+```
+
+Causa: o 0.1.2 fixa `torch==2.6.0`, e não há pacote do 2.6.0 para macOS x86_64 (o último é 2.2.2). Versões 0.1.4 ou mais novas exigem Python 3.10+; a 0.1.3 não foi instalada nem testada. Uma frase sintetizada com sucesso não prova que o restante da biblioteca funciona com 2.2.2.
+
+## Disponibilidade de runners (infraestrutura, não código)
+
+| Quando | Job | Resultado |
+|---|---|---|
+| v3.2.2, 2026-12-29 | `macos-latest` (3.9, validação 3.9, síntese) | BLOQUEADO: cancelado três vezes sem executar passos |
+| v3.2.3, 1ª rodada (`9bb9828`) | `macos-15` | BLOQUEADO: sem runner |
+| v3.2.3, 1ª rodada | `macos-latest` | APROVADO |
+| v3.2.3, `2d2c7c2` | `macos-latest` e `macos-15` | APROVADO |
+
+---
+
+# Resultado histórico — v3.2 (2026-12-27)
+
+Mantido como foi publicado; não descreve o estado atual.
+
+## Cross-Platform Test Report — Chatterbox Next v3.2
 
 > **v3.2.1:** os status abaixo descrevem a v3.2. A execução real posterior está em [TTS_VALIDATION_REPORT.md](TTS_VALIDATION_REPORT.md).
 
 - **Data:** `2026-12-27`
 - **Ambiente efetivamente disponível nesta sessão:** Linux (`x86_64`), Python `3.11.2`, `cpu_only`, sem GPU/CUDA, sem `torch`/`chatterbox-tts`.
 
-## Matriz de validação por sistema operacional
+### Matriz de validação por sistema operacional
 
 | Sistema Operacional | Identificação OS | Python | RAM | Disco | PyTorch / GPU / CUDA / MPS | Status Geral | Evidência |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -13,7 +68,7 @@
 | **Windows 10 / 11** | **UNVERIFIED** | **UNVERIFIED** | **UNVERIFIED** (`GlobalMemoryStatusEx`) | **UNVERIFIED** | **BLOCKED** | **BLOCKED** (sem máquina Windows) | Código implementado sem `/proc/meminfo`, mas **não** executado em Windows real. |
 | **macOS (Apple Silicon / Intel)** | **UNVERIFIED** | **UNVERIFIED** | **UNVERIFIED** (`sysctl` + `vm_stat`) | **UNVERIFIED** | **BLOCKED** | **BLOCKED** (sem máquina macOS) | Caminho `Darwin` validado apenas com mock unitário; **mocks não contam como prova multiplataforma**. |
 
-## Como reproduzir em outras máquinas
+### Como reproduzir em outras máquinas
 
 Execute em Windows 10/11, Linux ou macOS:
 

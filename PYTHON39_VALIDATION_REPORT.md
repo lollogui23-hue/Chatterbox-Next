@@ -1,5 +1,7 @@
 # Validação real em Python 3.9 — Chatterbox Next v3.2
 
+> **v3.2.3 (2026-12-30):** nova execução nos cinco runners ([52875932781](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/52875932781); síntese ARM64 em [52883967969](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/52883967969)). Resultado atual em [CROSS_PLATFORM_TEST_REPORT.md](CROSS_PLATFORM_TEST_REPORT.md). O texto abaixo é histórico.
+
 Data: 2026-12-28 · Commit testado: `5c774a0` · [Execução no GitHub Actions](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/52402948238)
 
 Job independente: `.github/workflows/python39-validation.yml` + `ci/validate_py39.py`, no branch `validation/python39`.
