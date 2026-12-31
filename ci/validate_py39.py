@@ -173,7 +173,7 @@ run("audio-analyzer", ["-m", m + "audio_quality.analyzer", str(tone), "--compare
 run("ptbr-preflight", ["scripts/validate_ptbr_real.py", "--out", "py39-results/ptbr.json"])
 run("watermark-validator", ["scripts/validate_watermark_perth.py"], bad="BLOCKED")
 
-# 6. Real speech synthesis (Linux; downloads public weights). chatterbox-tts 0.1.2 (the project
+# 6. Real speech synthesis (Linux and Apple Silicon; downloads public weights). chatterbox-tts 0.1.2 (the project
 # baseline) has no multilingual module, so the English model is driven through the
 # project's own inference engine.
 def real_tts():
@@ -192,7 +192,7 @@ def real_tts():
     record("real_inference", "real-tts-synthesis-en", res["status"], json.dumps(res))
 
 
-if any(c["name"] == "chatterbox_import" and c["status"] == "PASS" for c in checks) and sys.platform == "linux":
+if any(c["name"] == "chatterbox_import" and c["status"] == "PASS" for c in checks) and (sys.platform == "linux" or platform.machine() == "arm64"):
     run("tts-validator-script", ["scripts/validate_tts_real.py", "--mode", "original", "--device", "cpu",
                                  "--allow-download"], group="real_inference", bad="INCOMPATIBLE")
     try:
@@ -200,7 +200,7 @@ if any(c["name"] == "chatterbox_import" and c["status"] == "PASS" for c in check
     except Exception as exc:
         record("real_inference", "real-tts-synthesis-en", "FAIL", repr(exc))
 else:
-    record("real_inference", "real-tts-synthesis-en", "BLOCKED", "runs only on Linux when chatterbox imports")
+    record("real_inference", "real-tts-synthesis-en", "BLOCKED", "runs only on Linux and Apple Silicon when chatterbox imports")
 
 counts = {}
 for c in checks:
