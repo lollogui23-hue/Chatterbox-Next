@@ -46,17 +46,22 @@ class TestNormalizerV323(unittest.TestCase):
 
 
 class TestNeutralMetric(unittest.TestCase):
-    def test_every_corpus_case_has_a_digit_free_reference(self):
+    def test_every_corpus_case_has_a_reference(self):
         ids = [c["id"] for c in validate_ptbr_real.PTBR_CORPUS + validate_ptbr_real.NORMALIZATION_CASES]
         for case_id in ids + list(VARIANTS):
             with self.subTest(case_id=case_id):
-                self.assertIsNone(re.search(r"\d", asr_quality.REFERENCES[case_id]))
+                # The reference must not be the normalizer's own output only: source spelling is accepted too.
+                self.assertIn(case_id, asr_quality.REFERENCES)
 
     def test_scoring(self):
         template = "às {quatorze e trinta|duas e meia}"
         self.assertEqual(asr_quality.score(template, "Às catorze e trinta."), (0.0, 0.0))
         self.assertEqual(asr_quality.score(template, "às duas e meia"), (0.0, 0.0))
         self.assertGreater(asr_quality.score(template, "às 14h30")[0], 0)
+        money = asr_quality.REFERENCES["numbers_currency"]
+        right = "O pedido custou R$ 1.234,56 e foi dividido em 3 parcelas sem juros."
+        self.assertEqual(asr_quality.score(money, right), (0.0, 0.0))
+        self.assertGreater(asr_quality.score(money, right.replace("1.234", "1.224"))[0], 0)
 
 
 class TestSkillStructure(unittest.TestCase):

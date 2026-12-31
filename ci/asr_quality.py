@@ -1,8 +1,9 @@
 """Automatic intelligibility check of generated audio with Whisper. Numbers, not a human verdict.
 
 wer_raw / wer_spoken are the v3.2.2 figures, kept for comparison; wer_spoken runs through the
-normalizer under test, so it is not neutral. wer_ref / cer_ref are the neutral figures: a
-digit-free forced-Portuguese transcript against hand-written readings (ptbr_references.json).
+normalizer under test, so it is not neutral. wer_ref / cer_ref are the neutral figures: an unrestricted transcript with the language fixed to
+Portuguese, against hand-written readings (ptbr_references.json). Banning digit tokens to force
+words was tried and dropped: it made the recognizer emit garbage for dates and money.
 """
 import itertools, json, re, sys, unicodedata
 from pathlib import Path
@@ -53,10 +54,6 @@ def main(folder):
     from faster_whisper import WhisperModel
 
     models = {name: WhisperModel(name, device="cpu", compute_type="int8") for name in ("small", "medium")}
-    banned = {name: [-1] + [i for t, i in m.hf_tokenizer.get_vocab().items()
-                            if not t.startswith("<|") and re.search(r"[0-9%$]", t)]
-              for name, m in models.items()}
-
     def transcribe(name, wav, **kwargs):
         segments, info = models[name].transcribe(str(wav), **kwargs)
         return " ".join(s.text.strip() for s in segments), info
@@ -76,9 +73,9 @@ def main(folder):
             if out["id"] in REFERENCES:
                 names = ("small", "medium") if out["id"].startswith(("greet_", "short_greeting")) else ("small",)
                 for name in names:
-                    text = transcribe(name, wav, language="pt", suppress_tokens=banned[name])[0]
+                    text = transcribe(name, wav, language="pt")[0]
                     suffix = "" if name == "small" else "_medium"
-                    row["heard_words" + suffix] = text
+                    row["heard_pt" + suffix] = text
                     row["wer_ref" + suffix], row["cer_ref" + suffix] = score(REFERENCES[out["id"]], text)
             if "sha256" in out:
                 row.update(repeat=out["repeat"], sha256=out["sha256"], seconds=out["seconds"])
