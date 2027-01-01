@@ -54,6 +54,25 @@ TRACKED_PACKAGES = [
 ]
 
 
+def resolve_device(requested: str = "auto", cuda: Optional[bool] = None, mps: Optional[bool] = None):
+    """Return (device, note). An unavailable GPU falls back to CPU and the note says so.
+
+    cuda/mps override detection for tests; leave them None in real use.
+    """
+    if cuda is None or mps is None:
+        import torch
+
+        cuda = torch.cuda.is_available() if cuda is None else cuda
+        backend = getattr(torch.backends, "mps", None)
+        mps = bool(backend and backend.is_available()) if mps is None else mps
+    available = {"cuda": cuda, "mps": mps, "cpu": True}
+    if requested == "auto":
+        return ("cuda" if cuda else "mps" if mps else "cpu"), ""
+    if available[requested]:
+        return requested, ""
+    return "cpu", f"{requested} requested but not available; using cpu"
+
+
 def _read_ram_linux() -> Dict[str, Any]:
     meminfo = Path("/proc/meminfo")
     if not meminfo.is_file():

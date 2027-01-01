@@ -17,6 +17,8 @@
     "gender": "Ele comprou {dois|2} livros e vendeu {duas|2} casas.",
     "greet_plain": "Olá, tudo bem?",
     "greet_exclaim": "Olá! Tudo bem?",
-    "greet_carrier": "Olá, tudo bem com você? Espero que o seu dia esteja ótimo."
+    "greet_carrier": "Olá, tudo bem com você? Espero que o seu dia esteja ótimo.",
+    "greet_morning": "Bom dia, pessoal!",
+    "greet_thanks": "Muito obrigado."
   }
 }

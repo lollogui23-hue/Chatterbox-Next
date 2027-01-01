@@ -45,7 +45,7 @@ INT = r"(?:\d{1,3}(?:\.\d{3})+|\d+)"
 LEFT = r"(?<![\w.,/:\-−$+])(?<!\d )(?<![$€£] )"
 RIGHT = r"(?![\wºª°]|[.,/:\-−]\d|-\w|\)? \d)"
 # A number right after one of these labels is an identifier, not a quantity.
-ID_LABEL = re.compile(r"\b(?:telefone|ligue|ramal|código|protocolo|senha|cpf|cnpj|cep|rg|versão)(?: número)?:? $", re.IGNORECASE)
+ID_LABEL = re.compile(r"\b(?:telefone|ligue|ramal|código|protocolo|senha|cpf|cnpj|cep|rg|versão)(?: de [^\W\d]+)?(?: número)?:? $", re.IGNORECASE)
 
 
 def cardinal(n: int, feminine: bool = False) -> str:

@@ -6,14 +6,17 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
 VARIANTS = {"greet_plain": "Olá, tudo bem?",
-            "greet_exclaim": "Olá! Tudo bem?",
-            "greet_carrier": "Olá, tudo bem com você? Espero que o seu dia esteja ótimo."}
+            "greet_carrier": "Olá, tudo bem com você? Espero que o seu dia esteja ótimo.",
+            "greet_morning": "Bom dia, pessoal!",
+            "greet_thanks": "Muito obrigado."}
+# The pt-BR pack swaps two parts; the two mixed configs tell which one matters.
+MODELS = ("multilingual", "ptbr", "ptbr_t3_only", "ptbr_s3gen_only")
 SEEDS = range(10)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", choices=("ptbr", "multilingual"), required=True)
+    parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
@@ -21,7 +24,16 @@ def main():
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS as Model
     from validate_tts_real import _load_ptbr
 
-    model = _load_ptbr(Model, torch, "cpu")[0] if args.model == "ptbr" else Model.from_pretrained(device="cpu")
+    if args.model.startswith("ptbr") and args.model != "ptbr_s3gen_only":
+        model = _load_ptbr(Model, torch, "cpu", s3gen_v3=args.model == "ptbr")[0]
+    else:
+        model = Model.from_pretrained(device="cpu")
+        if args.model == "ptbr_s3gen_only":
+            from huggingface_hub import hf_hub_download
+
+            path = hf_hub_download("ResembleAI/Chatterbox-Multilingual-pt-br", "s3gen_v3.pt")
+            model.s3gen.load_state_dict(torch.load(path, map_location="cpu", weights_only=True), strict=False)
+            model.s3gen.eval()
     args.out.mkdir(parents=True, exist_ok=True)
     outputs = []
     # Seed 0 of the plain greeting runs twice to see whether the same seed reproduces the same audio.

@@ -153,7 +153,7 @@ def run_validation_suite(skill_root: Path = SKILL_ROOT, repo_path: Optional[Path
     counts = {s: sum(1 for c in checks if c["status"] == s) for s in ("PASS", "FAIL", "BLOCKED", "UNVERIFIED")}
     return {
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "skill_version": "3.2.3",
+        "skill_version": "3.2.4",
         "summary_counts": counts,
         "unit_tests_run": result.testsRun,
         "checks": checks,

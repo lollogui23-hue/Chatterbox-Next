@@ -3,7 +3,7 @@ name: Real TTS validation
 
 on:
   push:
-    branches: [release/v3.2.3]
+    branches: [release/v3.2.4]
   workflow_dispatch:
 
 permissions:
@@ -45,7 +45,7 @@ jobs:
   ptbr:
     name: TTS pt-BR A/B (seed ${{ matrix.seed }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -77,7 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [ptbr, multilingual]
+        model: [multilingual, ptbr, ptbr_t3_only, ptbr_s3gen_only]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

@@ -1,0 +1,46 @@
+# Real model checks of devices, voice cloning, voice conversion and PerTh.
+name: Voice, PerTh and device validation
+on:
+  push:
+    branches: [release/v3.2.4]
+  workflow_dispatch:
+jobs:
+  features:
+    name: Features (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest, macos-15-intel]
+        python: ['3.11']
+        include:
+          - {os: ubuntu-24.04, python: '3.10'}
+          - {os: ubuntu-24.04, python: '3.12'}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Installation (Intel macOS is experimental)
+        if: matrix.os == 'macos-15-intel'
+        run: python scripts/install_chatterbox_intel_mac.py
+      - name: Installation
+        if: matrix.os != 'macos-15-intel'
+        run: pip install "setuptools<82" chatterbox-tts==0.1.2 librosa
+      - name: Recognizer for content checks
+        if: matrix.os == 'ubuntu-24.04' && matrix.python == '3.11'
+        run: pip install faster-whisper
+      - name: Installed versions
+        shell: bash
+        run: |
+          python -c "import platform,sys; print(platform.platform(), platform.machine(), sys.version)"
+          pip check || echo "pip check reported conflicts (expected on Intel macOS)"
+          pip freeze
+      - name: Real device, voice and watermark checks
+        run: python ci/validate_features.py --out features-out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: features-${{ matrix.os }}-py${{ matrix.python }}
+          path: features-out

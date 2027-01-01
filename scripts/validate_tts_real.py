@@ -42,7 +42,7 @@ def _version(name: str):
         return None
 
 
-def _load_ptbr(model_cls, torch, device: str):
+def _load_ptbr(model_cls, torch, device: str, s3gen_v3: bool = True):
     """Official pt-BR pack: its T3 and S3Gen v3 over the base voice encoder and tokenizer."""
     from huggingface_hub import hf_hub_download
 
@@ -54,6 +54,8 @@ def _load_ptbr(model_cls, torch, device: str):
             shutil.copy(src, Path(tmp) / name)
         shutil.copy(hf_hub_download(pack, "t3_pt_br.safetensors"), Path(tmp) / "t3_pt_br.safetensors")
         model = model_cls.from_local(tmp, device, t3_model="t3_pt_br.safetensors")
+    if not s3gen_v3:  # diagnosis only: pack T3 over the generic S3Gen
+        return model, {"model_pack": pack, "s3gen": "generic"}
     state = torch.load(hf_hub_download(pack, "s3gen_v3.pt"), map_location="cpu", weights_only=True)
     # The official pt-BR Space loads S3Gen v3 non-strictly; report what did not match.
     result = model.s3gen.load_state_dict(state, strict=False)
@@ -117,9 +119,12 @@ def main() -> int:
     stages["import"] = {"status": "PASS", "torch": torch.__version__, "torchaudio": torchaudio.__version__,
                         "packages": {n: _version(n) for n in ("chatterbox-tts", "numpy", "librosa", "numba", "transformers")}}
 
-    device = args.device
-    if device == "auto":
-        device = "cuda" if torch.cuda.is_available() else ("mps" if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available() else "cpu")
+    from modules.hardware_lab.diagnostics import resolve_device
+
+    device, fallback = resolve_device(args.device)
+    if fallback:
+        print(f"WARNING: {fallback}", file=sys.stderr)
+        stages["import"]["device_fallback"] = fallback
 
     if args.corpus and args.mode == "ptbr":
         from validate_ptbr_real import NORMALIZATION_CASES, PTBR_CORPUS
