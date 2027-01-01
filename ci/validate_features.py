@@ -84,6 +84,9 @@ def main():
         return res["status"] == "PASS", res["evidence"]
     attempt("tts/cpu", tts)
 
+    # generate(audio_prompt_path=...) replaces model.conds for every later call; keep the default to restore.
+    default_voice = model.conds
+
     # A second synthetic "speaker": the model's voice shifted down four semitones.
     speak(model, out / "base_reference.wav", REFERENCE_TEXT)
     y, sr = librosa.load(out / "base_reference.wav", sr=None)
@@ -99,6 +102,10 @@ def main():
         cloned, default = similarity(out / "cloned.wav", out / "reference.wav"), similarity(out / "default.wav", out / "reference.wav")
         return ok and cloned > default, f"{info}; similarity to reference: cloned {cloned:.3f}, default voice {default:.3f}"
     attempt("voice-cloning/cpu", cloning)
+    # Upstream behaviour worth knowing; documented in KNOWN_LIMITATIONS.md, not a failure.
+    record("voice-cloning/voice-persists-on-model", "INFO",
+           f"cloned voice still loaded after cloning: {model.conds is not default_voice}")
+    model.conds = default_voice
 
     def conversion():
         source, target, dest = out / "default.wav", out / "reference.wav", out / "converted.wav"
@@ -167,7 +174,7 @@ def main():
         asr = WhisperModel("small", device="cpu", compute_type="int8")
         for name in ("default.wav", "cloned.wav", "converted.wav"):
             if (out / name).exists():
-                text = " ".join(s.text.strip() for s in asr.transcribe(str(out / name), language="en")[0])
+                text = " ".join(s.text.strip() for s in asr.transcribe(librosa.load(out / name, sr=16000)[0], language="en")[0])
                 words = lambda t: {w.strip(".,").lower() for w in t.split()}
                 kept = len(words(TEXT) & words(text)) / len(words(TEXT))
                 record(f"content/{name}", "PASS" if kept >= 0.8 else "FAIL", f"{kept:.0%} of words heard: {text}")
