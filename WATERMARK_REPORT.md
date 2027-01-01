@@ -1,5 +1,7 @@
 # Watermark Report — Chatterbox Next v3.2
 
+> **Histórico.** Estado atual (v3.2.4): [PERTH_VALIDATION_REPORT.md](PERTH_VALIDATION_REPORT.md).
+
 - **Data:** `2026-12-27`
 - **Implementação oficial documentada:** **PerTh** (`PerthImplicitWatermarker`, biblioteca `resemble-perth`) nos modelos oficiais da família Chatterbox (original, Multilingual, Turbo, Nano).
 - **Exceção crítica:** não presumir suporte em modelos comunitários (`community-ptbr-mlx`) ou irmãos de outra arquitetura (`DramaBox` / LTX-2.3).

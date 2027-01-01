@@ -1,5 +1,15 @@
 # Changelog — Chatterbox Next
 
+## v3.2.4 (2027-01-01)
+
+- `ptbr_text.py`: "código/senha/protocolo de X" preserva o número.
+- `resolve_device`: fallback explícito para CPU quando a GPU pedida não existe.
+- `ci/validate_features.py` e workflow novo: dispositivos, clonagem, conversão de voz e PerTh com modelos reais.
+- Saudação: experimento com as quatro combinações T3/S3Gen isolou a falha no T3 do pacote pt-BR. Não corrigida.
+- CI: `av<19` para a avaliação automática.
+- Relatórios novos: GPU, PerTh, compatibilidade com Claude.
+- Testes: 38 → 47.
+
 ## v3.2.3 (2026-12-30)
 
 - `ptbr_text.py`: `08:05` isolado é lido como horário; números após rótulos de identificador ficam como escritos.

@@ -1,5 +1,7 @@
 # Upstream Integration Report — Chatterbox Next v3.2
 
+> **Histórico.** Estado atual: [RELEASE_REPORT_v3.2.4.md](RELEASE_REPORT_v3.2.4.md).
+
 - **Data da verificação online (via pesquisa web):** `2026-12-27`
 - **Status do repositório oficial (`resemble-ai/chatterbox`):** arquivado como pesquisa aposentada desde **agosto de 2026** (licença **MIT**, sem suporte oficial nem novas releases previstas).
 

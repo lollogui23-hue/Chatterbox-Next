@@ -70,8 +70,8 @@ python3 -m modules.testing.runner --out reports/validation_report.json
 ```
 
 ## Documentação
-- [CHANGELOG.md](CHANGELOG.md) — evolução da v2.0 à v3.2.3.
-- [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) · [UPGRADE.md](UPGRADE.md) · [HUMAN_EVALUATION.md](HUMAN_EVALUATION.md) · [RELEASE_REPORT_v3.2.3.md](RELEASE_REPORT_v3.2.3.md)
+- [CHANGELOG.md](CHANGELOG.md) — evolução da v2.0 à v3.2.4.
+- [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) · [UPGRADE.md](UPGRADE.md) · [HUMAN_EVALUATION.md](HUMAN_EVALUATION.md) · [RELEASE_REPORT_v3.2.4.md](RELEASE_REPORT_v3.2.4.md) · [GPU](GPU_VALIDATION_REPORT.md) · [PerTh](PERTH_VALIDATION_REPORT.md) · [Claude](CLAUDE_COMPATIBILITY_REPORT.md)
 - [COMPATIBILITY.md](COMPATIBILITY.md) — matriz de compatibilidade de modelos e ambientes Claude.
 - [MODEL_CATALOG.md](MODEL_CATALOG.md) — catálogo estruturado com proveniência e confiança.
 - [HARDWARE_GUIDE.md](HARDWARE_GUIDE.md) — guia multiplataforma (Windows, Linux, macOS).

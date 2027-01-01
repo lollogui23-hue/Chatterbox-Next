@@ -1,5 +1,7 @@
 # Compatibility Matrix — Chatterbox Next v3.2
 
+> **Histórico.** Estado atual: [RELEASE_REPORT_v3.2.4.md](RELEASE_REPORT_v3.2.4.md).
+
 > **v3.2.3:** a matriz por plataforma, com execuções reais, está em [CROSS_PLATFORM_TEST_REPORT.md](CROSS_PLATFORM_TEST_REPORT.md). As tabelas abaixo são da v3.2.
 
 ## Compatibilidade entre versões da Skill

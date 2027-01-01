@@ -1,5 +1,7 @@
 # Relatório geral — Chatterbox Next v3.2.3
 
+> **Histórico.** Estado atual: [RELEASE_REPORT_v3.2.4.md](RELEASE_REPORT_v3.2.4.md).
+
 Data: 2026-12-30. Continua sendo uma Claude Skill (Claude.ai e Claude Code); nenhum módulo foi removido e não há dependências novas. Nada foi mesclado em `main`.
 
 **Situação: entregue com validações pendentes. Não é uma aprovação completa.**

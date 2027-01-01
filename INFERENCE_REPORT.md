@@ -1,5 +1,7 @@
 # Inference Report — Chatterbox Next v3.2
 
+> **Histórico.** Estado atual: [RELEASE_REPORT_v3.2.4.md](RELEASE_REPORT_v3.2.4.md).
+
 > **v3.2.1:** os status abaixo descrevem a v3.2. A execução real posterior está em [TTS_VALIDATION_REPORT.md](TTS_VALIDATION_REPORT.md).
 
 - **Data:** `2026-12-27`

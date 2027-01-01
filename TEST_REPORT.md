@@ -1,4 +1,37 @@
-# Test Report — Chatterbox Next v3.2.3
+# Test Report — Chatterbox Next v3.2.4
+
+**Versão:** 3.2.4 · **Data:** 2027-01-01 (UTC) · **Ambiente:** runners hospedados do GitHub Actions; CPU (MPS no `macos-latest`); sem GPU NVIDIA.
+**Commits testados:** `4ca426e` (recursos e TTS) e `e0a9ab2` (testes unitários e Python 3.9; entre os dois só mudaram `ci/validate_features.py` e a versão fixada do PyAV em dois workflows).
+**Estado geral: NÃO APROVADA** — há validações pendentes (ver `RELEASE_REPORT_v3.2.4.md`).
+Estados: PASS · FAIL · BLOCKED · NOT TESTED · EXPERIMENTAL · HUMAN REVIEW REQUIRED.
+
+| Categoria | Verificação | Estado | Evidência |
+|---|---|---|---|
+| Unitários (com dublês onde indicado) | 47 testes: 38 anteriores + 9 novos, em 9 combinações | PASS | [53063077780](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/53063077780) |
+| Integração | Validação Python 3.9 em 5 runners | PASS, com BLOCKED no Intel | [53063077787](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/53063077787) |
+| Inferência real | TTS em inglês, 5 runners | PASS (uma frase cada) | [53066141521](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/53066141521) |
+| Inferência real | Clonagem, conversão de voz, PerTh, 6 jobs | PASS | [53066141564](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/53066141564) |
+| Hardware | MPS (Apple Silicon) | PASS (só TTS) | [53066141564](https://github.com/lollogui23-hue/Chatterbox-Next/actions/runs/53066141564) |
+| Hardware | NVIDIA CUDA | NOT TESTED | sem GPU |
+| Humano | Escuta dos áudios | HUMAN REVIEW REQUIRED | `HUMAN_EVALUATION.md` |
+
+Os testes de fallback de dispositivo injetam a disponibilidade da GPU: verificam a lógica, não uma GPU.
+
+## Falhas ocorridas durante a validação
+
+| Commit | Falha | Causa | Situação |
+|---|---|---|---|
+| `e0a9ab2` | PerTh "sem marca" | erro do meu script: a clonagem tinha trocado a voz do modelo | corrigido em `c7897d8` |
+| `e0a9ab2` | transcrição automática | PyAV 19.2.0 incompatível com `faster-whisper` 1.2.1 | `av<19` fixado |
+| `e0a9ab2` | Intel 3.13, checkout | runner sem resolver `github.com` | infraestrutura; reexecução PASS |
+
+---
+
+# Resultado histórico — v3.2.3 e anteriores
+
+Mantido como foi publicado. Onde divergir do texto acima, vale o texto acima.
+
+## Test Report — Chatterbox Next v3.2.3
 
 Data: 2026-12-30 (horário de Brasília; 2026-12-31 UTC) · Commit `2d2c7c2` · Python 3.9 com síntese ARM64: `b34d452`.
 
@@ -15,13 +48,13 @@ Legenda: **APROVADO** (testado e aprovado) · **REPROVADO** (testado e reprovado
 | Escuta humana | NÃO TESTADO (`UNVERIFIED`) | `HUMAN_EVALUATION.md` |
 | GPU (CUDA/MPS), Voice Conversion, clonagem, Turbo, Nano | NÃO TESTADO | — |
 
-## Ressalvas
+### Ressalvas
 
 - Python 3.9 no macOS Intel: `chatterbox-tts` não é instalado (sem `torch` 2.6.0), então a importação fica BLOQUEADA por dependência e o `pip check` desse job não mostra o conflito. O job é "success" porque registra isso, não porque o modelo funcione.
 - `checkpoint_diff` continua apontando falsa diferença de dtype (`F32` x `torch.float32`): achado conhecido, não corrigido.
 - A marca d'água PerTh passou num teste de ida e volta em um tom sintético (Python 3.9); não foi testada em áudio gerado.
 
-## Histórico resumido
+### Histórico resumido
 
 | Versão | Data | Testes | Observação |
 |---|---|---|---|
@@ -32,11 +65,11 @@ Legenda: **APROVADO** (testado e aprovado) · **REPROVADO** (testado e reprovado
 
 ---
 
-# Resultado histórico — v3.2 (2026-12-27)
+## Resultado histórico — v3.2 (2026-12-27)
 
 Mantido como foi publicado; não descreve o estado atual.
 
-## Test Report — Chatterbox Next v3.2
+### Test Report — Chatterbox Next v3.2
 
 > **v3.2.1:** os status abaixo descrevem a v3.2. A execução real posterior está em [TTS_VALIDATION_REPORT.md](TTS_VALIDATION_REPORT.md).
 
@@ -49,12 +82,12 @@ Mantido como foi publicado; não descreve o estado atual.
   - `BLOCKED`: **6**
   - `UNVERIFIED`: **1**
 
-### Verificação online externa (via pesquisa web, fora da VM)
+#### Verificação online externa (via pesquisa web, fora da VM)
 
 - **Status:** **PASS** em `2026-12-27` (ver `UPSTREAM_INTEGRATION_REPORT.md`).
 - Dados reais confirmados: `resemble-ai/chatterbox` arquivado em ago/2026 (MIT, tag `v0.1.2` / `eb90621`, master `ab55923`), PyPI `chatterbox-tts` `0.1.7` (`2026-03-26`), Hugging Face `ResembleAI/Chatterbox-Multilingual-pt-br` (`2.143.990.296` bytes, `292` tensors, SHA-256 `074aaf65255eb9cb960288f7cc72e09d3b5008f6e0b14868c0d4e5b0bd7cbb6c`), bug `setuptools >= 82` / `resemble-perth` `1.0.1` (`#480`, `Perth #23`).
 
-### Separação por tipo de teste
+#### Separação por tipo de teste
 
 | Tipo | Quantidade / Status | Detalhes |
 | --- | --- | --- |

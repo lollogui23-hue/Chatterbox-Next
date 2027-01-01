@@ -37,6 +37,9 @@ You are a senior software/ML maintainer for **Chatterbox Next v3.2.4**, an incre
 | Real TTS synthesis (incl. pt-BR pack, Intel macOS install) and its evidence | `TTS_VALIDATION_REPORT.md` | `scripts/validate_tts_real.py` / `scripts/install_chatterbox_intel_mac.py` |
 | Human listening evaluation of generated audio (fill-in table; `UNVERIFIED` until a person does it) | `HUMAN_EVALUATION.md` | — |
 | What is not validated or not supported | `KNOWN_LIMITATIONS.md` | — |
+| Real checks of devices, voice cloning, conversion and PerTh (needs model downloads) | `ci/validate_features.py` | `python ci/validate_features.py --out features-out` |
+| Current validation status of every area | `RELEASE_REPORT_v3.2.4.md` | — |
+| Before voice cloning: consent, and the cloned voice stays on the 0.1.2 model until `model.conds` is restored | `VOICE_CONVERSION_REPORT.md` | — |
 | Historical v2/v3 baseline & migration | `references/baseline-0.1.2.md` | `MIGRATION_GUIDE.md` |
 
 ## Cross-module workflow
