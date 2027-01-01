@@ -107,7 +107,7 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           path: audio
-      - run: pip install faster-whisper
+      - run: pip install faster-whisper==1.2.1 "av<19"
       - run: python ci/asr_quality.py audio
       - uses: actions/upload-artifact@v7
         with:
