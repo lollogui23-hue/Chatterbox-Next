@@ -17,6 +17,7 @@ Safety rules:
 from __future__ import annotations
 
 import argparse
+import copy
 import datetime as dt
 import json
 import sys
@@ -64,6 +65,23 @@ def _verify_wav_output(wav_path: Path, text: Optional[str], gen_seconds: Optiona
     if qa.get("duration_seconds", 0.0) <= 0.0:
         return {"ok": False, "error": "WAV duration is 0.0 seconds.", "audio_qa": qa}
     return {"ok": True, "audio_qa": qa}
+
+
+def generate_with_reference_voice(model: Any, text: str, reference_wav: Path,
+                                  authorized_consent: bool = False, **kwargs: Any) -> Any:
+    """Generate with an authorized reference voice, then restore the model's previous voice, even on error.
+
+    Upstream ``generate(audio_prompt_path=...)`` otherwise keeps the cloned voice for every later call.
+    Not thread-safe: do not share one model between concurrent requests.
+    """
+    if authorized_consent is not True:
+        raise PermissionError("voice cloning needs explicit consent from the owner of the reference voice")
+    # Shallow copy: upstream also reassigns ``conds.t3`` in place when exaggeration changes.
+    voice = copy.copy(model.conds)
+    try:
+        return model.generate(text, audio_prompt_path=str(reference_wav), **kwargs)
+    finally:
+        model.conds = voice
 
 
 def test_tts_inference(

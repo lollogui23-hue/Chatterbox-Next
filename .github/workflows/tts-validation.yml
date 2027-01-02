@@ -3,7 +3,7 @@ name: Real TTS validation
 
 on:
   push:
-    branches: [release/v3.2.4]
+    branches: [release/v3.2.5]
   workflow_dispatch:
 
 permissions:
@@ -93,12 +93,35 @@ jobs:
           name: greeting-${{ matrix.model }}
           path: out
 
+  settings:
+    name: Greeting settings (${{ matrix.model }}, ${{ matrix.setting }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [multilingual, ptbr]
+        setting: [cfg0.3, cfg0.7, temp0.4, exag0.3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Installation
+        run: pip install "setuptools<82" "git+https://github.com/resemble-ai/chatterbox@cc812d31d4a9b05452a1b906b086f5417a4cbd4a"
+      - run: python ci/greeting_probe.py --model ${{ matrix.model }} --setting ${{ matrix.setting }} --out out
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: settings-${{ matrix.model }}-${{ matrix.setting }}
+          path: out
+
   quality:
     name: Automatic quality evaluation
-    needs: [english, ptbr, greeting]
+    needs: [english, ptbr, greeting, settings]
     if: always()
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -113,3 +136,29 @@ jobs:
         with:
           name: quality
           path: quality.json
+
+  human-eval-kit:
+    name: Blind listening kit
+    needs: [ptbr, greeting, settings]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v7
+        with:
+          path: audio
+      - run: python ci/blind_kit.py audio kit "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: human-eval-audio
+          path: kit/audio
+          retention-days: 90
+      - uses: actions/upload-artifact@v7
+        with:
+          name: human-eval-key
+          path: kit/key
+          retention-days: 90

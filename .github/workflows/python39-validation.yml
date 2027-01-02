@@ -3,7 +3,7 @@ name: Python 3.9 real validation
 
 on:
   push:
-    branches: [validation/python39, release/v3.2.4]
+    branches: [validation/python39, release/v3.2.5]
   workflow_dispatch:
 
 permissions:

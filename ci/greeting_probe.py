@@ -12,13 +12,18 @@ VARIANTS = {"greet_plain": "Olá, tudo bem?",
 # The pt-BR pack swaps two parts; the two mixed configs tell which one matters.
 MODELS = ("multilingual", "ptbr", "ptbr_t3_only", "ptbr_s3gen_only")
 SEEDS = range(10)
+# Officially exposed generate() arguments, one changed at a time; the default run is the plain job.
+SETTINGS = {"cfg0.3": {"cfg_weight": 0.3}, "cfg0.7": {"cfg_weight": 0.7},
+            "temp0.4": {"temperature": 0.4}, "exag0.3": {"exaggeration": 0.3}}
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--setting", choices=SETTINGS)
     args = parser.parse_args()
+    kwargs = SETTINGS.get(args.setting, {})
 
     import torch, torchaudio
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS as Model
@@ -38,9 +43,11 @@ def main():
     outputs = []
     # Seed 0 of the plain greeting runs twice to see whether the same seed reproduces the same audio.
     runs = [(k, s, "") for k in VARIANTS for s in SEEDS] + [("greet_plain", 0, "_repeat")]
+    if args.setting:
+        runs = [(k, s, "") for k in ("greet_plain", "greet_carrier") for s in SEEDS]
     for case_id, seed, suffix in runs:
         torch.manual_seed(seed)
-        wav = model.generate(VARIANTS[case_id], language_id="pt")
+        wav = model.generate(VARIANTS[case_id], language_id="pt", **kwargs)
         path = args.out / f"{case_id}_s{seed}{suffix}.wav"
         torchaudio.save(str(path), wav, model.sr, encoding="PCM_S", bits_per_sample=16)
         outputs.append({"id": case_id, "text": VARIANTS[case_id], "seed": seed, "wav": path.name,
@@ -48,7 +55,7 @@ def main():
                         "seconds": round(wav.shape[-1] / model.sr, 2)})
         print(json.dumps(outputs[-1], ensure_ascii=False), flush=True)
     (args.out / "tts.json").write_text(json.dumps(
-        {"model": args.model, "stages": {"inference": {"outputs": outputs}}}, indent=2, ensure_ascii=False),
+        {"model": args.model, "settings": kwargs, "stages": {"inference": {"outputs": outputs}}}, indent=2, ensure_ascii=False),
         encoding="utf-8")
 
 

@@ -44,8 +44,11 @@ INT = r"(?:\d{1,3}(?:\.\d{3})+|\d+)"
 # Not glued to letters, other digits, or separators used by codes, phones, fractions and versions.
 LEFT = r"(?<![\w.,/:\-−$+])(?<!\d )(?<![$€£] )"
 RIGHT = r"(?![\wºª°]|[.,/:\-−]\d|-\w|\)? \d)"
-# A number right after one of these labels is an identifier, not a quantity.
-ID_LABEL = re.compile(r"\b(?:telefone|ligue|ramal|código|protocolo|senha|cpf|cnpj|cep|rg|versão)(?: de [^\W\d]+)?(?: número)?:? $", re.IGNORECASE)
+# A number right after one of these labels (optionally "... é", ":", "número") is an identifier, not a quantity.
+# shortcut: a fixed label list, so "ele conta 3 histórias" also keeps its digit; extend the list on real misses.
+ID_LABEL = re.compile(
+    r"\b(?:telefone|fone|celular|whatsapp|ligue|ramal|código|protocolo|senha|pin|cpf|cnpj|cep|rg|versão|conta|agência"
+    r"|chave|nota fiscal|nf|pedido)(?: de [^\W\d]+)?(?:\s?:| número| é| era| será)* $", re.IGNORECASE)
 
 
 def cardinal(n: int, feminine: bool = False) -> str:
@@ -187,7 +190,7 @@ def normalize(text: str, enabled: bool = True) -> str:
     out = re.sub(r"(?<!\w)etc\.(?=\s+[a-zà-ú]|\s*[,;:)])", "etcétera", out)
     out = re.sub(r"(?<!\w)etc\.", "etcétera.", out)
     out = re.sub(r"(?<!\w)[Nn][º°]\.?\s*(?=\d)", "número ", out)
-    out = re.sub(rf"(?<![\w\-−])R\$\s?({INT})(?:,(\d+))?(?:\s(mil|milhão|milhões|bilhão|bilhões)\b)?(?![\d]|[.,]\d)",
+    out = re.sub(rf"(?<![\w\-−])R\$\s?({INT})(?:,(\d+))?(?:\s(mil|milhão|milhões|bilhão|bilhões)\b)?(?![\d]|[.,\-−–]\d)",
                  _money, out)
     out = re.sub(r"(?<![\w/])(\d{1,2})/(\d{1,2})/(\d{4})(?![\w/])", _full_date, out)
     out = re.sub(r"\b([Dd]ia) (\d{1,2})/(\d{1,2})(?![\w/])", _day_month, out)

@@ -6,7 +6,7 @@ model's own voice encoder: it is a technical signal, not a human judgement of li
 
 Run on your own GPU machine:  python ci/validate_features.py --out features-out
 """
-import argparse, json, platform, sys, traceback
+import argparse, io, json, platform, sys, traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -84,9 +84,6 @@ def main():
         return res["status"] == "PASS", res["evidence"]
     attempt("tts/cpu", tts)
 
-    # generate(audio_prompt_path=...) replaces model.conds for every later call; keep the default to restore.
-    default_voice = model.conds
-
     # A second synthetic "speaker": the model's voice shifted down four semitones.
     speak(model, out / "base_reference.wav", REFERENCE_TEXT)
     y, sr = librosa.load(out / "base_reference.wav", sr=None)
@@ -97,15 +94,42 @@ def main():
                 for p in (path_a, path_b))
         return float(np.dot(a, b))
 
+    default_voice = model.conds
+
+    def clone(path, **kwargs):
+        torch.manual_seed(0)
+        save(path, engine.generate_with_reference_voice(
+            model, TEXT, out / "reference.wav", authorized_consent=True, **kwargs), model.sr)
+
     def cloning():
-        ok, info = speak(model, out / "cloned.wav", audio_prompt_path=str(out / "reference.wav"))
+        clone(out / "cloned.wav")
         cloned, default = similarity(out / "cloned.wav", out / "reference.wav"), similarity(out / "default.wav", out / "reference.wav")
-        return ok and cloned > default, f"{info}; similarity to reference: cloned {cloned:.3f}, default voice {default:.3f}"
+        return cloned > default, f"similarity to reference: cloned {cloned:.3f}, default voice {default:.3f}"
     attempt("voice-cloning/cpu", cloning)
-    # Upstream behaviour worth knowing; documented in KNOWN_LIMITATIONS.md, not a failure.
-    record("voice-cloning/voice-persists-on-model", "INFO",
-           f"cloned voice still loaded after cloning: {model.conds is not default_voice}")
-    model.conds = default_voice
+
+    def consent():
+        try:
+            engine.generate_with_reference_voice(model, TEXT, out / "reference.wav")
+        except PermissionError as exc:
+            return True, str(exc)
+        return False, "generated without consent"
+    attempt("voice-cloning/consent-gate", consent)
+
+    def restored():
+        speak(model, out / "after_clone.wav")
+        a, b = (librosa.load(out / n, sr=None)[0] for n in ("default.wav", "after_clone.wav"))
+        diff = float(np.max(np.abs(a - b))) if a.size == b.size else None
+        return diff is not None and diff < 1e-3, f"same seed before and after cloning: max sample difference {diff}"
+    attempt("voice-cloning/default-voice-after-cloning", restored)
+
+    def restored_after_error():
+        try:  # fails inside inference, after upstream has already swapped in the reference voice
+            clone(out / "never.wav", temperature="invalid")
+        except Exception as exc:
+            same = model.conds.t3 is default_voice.t3 and model.conds.gen is default_voice.gen
+            return same, f"{type(exc).__name__} raised; default voice restored={same}"
+        return False, "no exception was raised"
+    attempt("voice-cloning/restore-after-error", restored_after_error)
 
     def conversion():
         source, target, dest = out / "default.wav", out / "reference.wav", out / "converted.wav"
@@ -165,6 +189,37 @@ def main():
                 + (f"{snr:.1f} dB" if same else "n/a"))
     attempt("perth/unmarked-and-integrity", unmarked)
 
+    # Measurement, not a pass/fail: how detection behaves after common transformations.
+    def transforms(y, sr):
+        yield "original", y, sr
+        for rate in (8000, 16000, 22050, 44100):
+            yield f"resample {rate}", librosa.resample(y, orig_sr=sr, target_sr=rate), rate
+        for fmt in ("MP3", "OGG"):
+            buffer = io.BytesIO()
+            sf.write(buffer, y, sr, format=fmt)
+            buffer.seek(0)
+            yield (fmt, *sf.read(buffer, dtype="float32"))
+        noise = np.random.default_rng(0).standard_normal(y.size).astype(np.float32)
+        for db in (30, 20, 10):
+            scale = np.sqrt(np.mean(y ** 2) / np.mean(noise ** 2) / 10 ** (db / 10))
+            yield f"white noise SNR {db} dB", y + scale * noise, sr
+        yield "gain -12 dB", y * 0.25, sr
+        yield "first half", y[:y.size // 2], sr
+        yield "first quarter", y[:y.size // 4], sr
+        yield "middle 1 s", y[y.size // 2 - sr // 2:y.size // 2 + sr // 2], sr
+
+    robustness = {}
+    for label, name in (("marked", "default.wav"), ("unmarked", "unmarked.wav")):
+        if not (out / name).exists():
+            continue
+        for kind, audio, rate in transforms(*librosa.load(out / name, sr=None)):
+            try:
+                value = round(detect(audio, rate), 2)
+            except Exception as exc:
+                value = f"error: {type(exc).__name__}"
+            robustness.setdefault(kind, {})[label] = value
+    record("perth/robustness", "INFO", json.dumps(robustness))
+
     # 4. Content of the voice outputs, when a recognizer is installed.
     try:
         from faster_whisper import WhisperModel
@@ -180,7 +235,7 @@ def main():
                 record(f"content/{name}", "PASS" if kept >= 0.8 else "FAIL", f"{kept:.0%} of words heard: {text}")
 
     (out / "features.json").write_text(json.dumps(
-        {"environment": env, "human_listening_status": "UNVERIFIED", "checks": checks}, indent=2), encoding="utf-8")
+        {"environment": env, "perth_robustness": robustness, "human_listening_status": "UNVERIFIED", "checks": checks}, indent=2), encoding="utf-8")
     return 1 if any(c["status"] == "FAIL" for c in checks) else 0
 
 

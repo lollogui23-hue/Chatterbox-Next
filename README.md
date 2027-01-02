@@ -1,8 +1,8 @@
-# Chatterbox Next v3.2.4
+# Chatterbox Next v3.2.5
 
 Chatterbox Next é uma Claude Skill avançada para explorar, testar e gerenciar recursos de síntese de voz da Chatterbox. Inclui laboratórios de áudio, testes de inferência, descoberta de modelos, diagnóstico de hardware e monitoramento de atualizações, com foco em qualidade e compatibilidade multiplataforma.
 
-**Chatterbox Next v3.2.4** é uma **Claude Skill** modular, auditável e compatível com versões anteriores (não é um aplicativo standalone) para descobrir, comparar, monitorar atualizações, diagnosticar hardware multiplataforma, testar inferência real e analisar qualidade de áudio no ecossistema **Chatterbox**.
+**Chatterbox Next v3.2.5** é uma **Claude Skill** modular, auditável e compatível com versões anteriores (não é um aplicativo standalone) para descobrir, comparar, monitorar atualizações, diagnosticar hardware multiplataforma, testar inferência real e analisar qualidade de áudio no ecossistema **Chatterbox**.
 
 > **Aviso de escopo e segurança:** nenhum peso de modelo nem gravação vocal privada acompanha este pacote. Todos os módulos em `modules/` usam **apenas biblioteca padrão do Python 3.9+** (sem dependências externas obrigatórias).
 
@@ -13,7 +13,7 @@ Chatterbox Next é uma Claude Skill avançada para explorar, testar e gerenciar 
 - Pessoal: `~/.claude/skills/chatterbox-next/`
 
 ### Claude.ai
-Envie `Chatterbox-Next-v3.2.4.zip` na área de Skills (quando suportado pelo plano/workspace). Veja [references/claude-skills-env.md](references/claude-skills-env.md) para diferenças de execução entre `Claude.ai` e `Claude Code`.
+Envie `Chatterbox-Next-v3.2.5.zip` na área de Skills (quando suportado pelo plano/workspace). Veja [references/claude-skills-env.md](references/claude-skills-env.md) para diferenças de execução entre `Claude.ai` e `Claude Code`.
 
 ### Antigravity (ambiente de desenvolvimento/empacotamento)
 - Workspace: `.agents/skills/chatterbox-next/`
@@ -70,7 +70,7 @@ python3 -m modules.testing.runner --out reports/validation_report.json
 ```
 
 ## Documentação
-- [CHANGELOG.md](CHANGELOG.md) — evolução da v2.0 à v3.2.4.
+- [CHANGELOG.md](CHANGELOG.md) — evolução da v2.0 à v3.2.5.
 - [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) · [UPGRADE.md](UPGRADE.md) · [HUMAN_EVALUATION.md](HUMAN_EVALUATION.md) · [RELEASE_REPORT_v3.2.4.md](RELEASE_REPORT_v3.2.4.md) · [GPU](GPU_VALIDATION_REPORT.md) · [PerTh](PERTH_VALIDATION_REPORT.md) · [Claude](CLAUDE_COMPATIBILITY_REPORT.md)
 - [COMPATIBILITY.md](COMPATIBILITY.md) — matriz de compatibilidade de modelos e ambientes Claude.
 - [MODEL_CATALOG.md](MODEL_CATALOG.md) — catálogo estruturado com proveniência e confiança.

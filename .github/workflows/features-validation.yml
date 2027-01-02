@@ -2,7 +2,7 @@
 name: Voice, PerTh and device validation
 on:
   push:
-    branches: [release/v3.2.4]
+    branches: [release/v3.2.5]
   workflow_dispatch:
 jobs:
   features:
