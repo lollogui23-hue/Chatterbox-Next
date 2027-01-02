@@ -39,8 +39,8 @@ You are a senior software/ML maintainer for **Chatterbox Next v3.2.5**, an incre
 | What is not validated or not supported | `KNOWN_LIMITATIONS.md` | — |
 | Gerar com voz de referência autorizada | `modules/testing/inference_engine.py` → `generate_with_reference_voice(model, texto, ref.wav, authorized_consent=True)`; restaura a voz anterior |
 | Real checks of devices, voice cloning, conversion and PerTh (needs model downloads) | `ci/validate_features.py` | `python ci/validate_features.py --out features-out` |
-| Current validation status of every area | `RELEASE_REPORT_v3.2.4.md` | — |
-| Before voice cloning: consent, and the cloned voice stays on the 0.1.2 model until `model.conds` is restored | `VOICE_CONVERSION_REPORT.md` | — |
+| Current validation status of every area | `RELEASE_REPORT_v3.2.5.md` | — |
+| Before voice cloning: consent, and use `generate_with_reference_voice`; a direct `generate(audio_prompt_path=...)` keeps the cloned voice | `VOICE_CONVERSION_REPORT.md` | — |
 | Historical v2/v3 baseline & migration | `references/baseline-0.1.2.md` | `MIGRATION_GUIDE.md` |
 
 ## Cross-module workflow

@@ -1,3 +1,11 @@
+# Atualização da v3.2.4 para a v3.2.5
+
+Sem mudança de dependências. Faça backup, substitua a pasta da Skill (ou envie o novo ZIP) e rode `python3 -m unittest discover -s tests` (55 OK).
+
+Mudanças de comportamento: mais números depois de "senha", "código", "conta", "pedido" e afins ficam como escritos. Para clonar voz, use `generate_with_reference_voice`.
+
+---
+
 # Atualização da v3.2.3 para a v3.2.4
 
 Sem mudança de dependências de execução nem de módulos existentes.

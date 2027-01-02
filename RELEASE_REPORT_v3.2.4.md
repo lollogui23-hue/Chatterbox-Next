@@ -1,3 +1,5 @@
+> **Histórico.** Estado atual: `RELEASE_REPORT_v3.2.5.md`.
+
 # Relatório final — Chatterbox Next v3.2.4
 
 **Versão:** 3.2.4 · **Data:** 2027-01-01 (UTC) · **Ambiente:** runners hospedados do GitHub Actions; CPU (MPS no `macos-latest`); sem GPU NVIDIA.

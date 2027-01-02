@@ -1,5 +1,12 @@
 # Changelog — Chatterbox Next
 
+## v3.2.5 (2027-01-02)
+
+- `ptbr_text.py`: mais rótulos de identificador, inclusive "... é N"; intervalos em reais preservados.
+- `generate_with_reference_voice`: consentimento obrigatório e restauração da voz.
+- CI: kit de escuta cega, configurações da saudação, robustez do PerTh.
+- Testes: 47 → 55.
+
 ## v3.2.4 (2027-01-01)
 
 - `ptbr_text.py`: "código/senha/protocolo de X" preserva o número.

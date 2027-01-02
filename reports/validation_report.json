@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2027-01-01T20:26:05.231892+00:00",
-  "skill_version": "3.2.4",
+  "generated_at_utc": "2027-01-02T18:23:04.009928+00:00",
+  "skill_version": "3.2.5",
   "summary_counts": {
     "PASS": 4,
     "FAIL": 0,
     "BLOCKED": 6,
     "UNVERIFIED": 1
   },
-  "unit_tests_run": 47,
+  "unit_tests_run": 55,
   "checks": [
     {
       "id": "skill_structure_and_docs",
@@ -55,7 +55,7 @@
       "id": "automated_unit_tests",
       "category": "multilingual_creator_audio_regressions",
       "status": "PASS",
-      "evidence": "Ran 47 tests; failures=0, errors=0."
+      "evidence": "Ran 55 tests; failures=0, errors=0."
     },
     {
       "id": "target_repo_integration",
